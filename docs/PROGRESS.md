@@ -67,3 +67,12 @@ Single and batch drafts preserve their UUIDs. The exchange panel shows the submi
 Production build passed. Vitest       Tests  5 passed (5)
 
 Files: docs/KAFKA.md, docs/PROGRESS.md, docs/phases/15.md, frontend/src/Shell.tsx, frontend/src/Simulator.tsx, frontend/src/main.tsx, frontend/src/simulator.test.tsx, frontend/src/ui.css
+Implementation: 7824d49
+
+## Phase 16 · [separate account totals from sampled activity and application health](phases/16.md)
+
+Recharts groups only observed UTC dates from the latest 100 rows. Actuator supplies aggregate health. No browser access to Prometheus, Grafana or per-service metrics is needed.
+
+Production build passed. Vitest       Tests  6 passed (6)
+
+Files: docs/PROGRESS.md, docs/phases/16.md, frontend/src/Analytics.tsx, frontend/src/Shell.tsx, frontend/src/analytics.test.tsx, frontend/src/main.tsx
