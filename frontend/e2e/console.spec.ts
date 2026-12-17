@@ -2,6 +2,13 @@ import { test, expect } from '@playwright/test'
 
 test('authenticated event lifecycle and replay', async ({ page }) => {
   test.setTimeout(120000)
+  page.on('response', (response) => {
+    const path = new URL(response.url()).pathname
+    if (path.startsWith('/api/')) console.log(response.status(), path)
+  })
+  page.on('pageerror', (error) => console.log('Browser error', error.name))
+  const heading = async (name: string) =>
+    expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
   const email = 'demo-' + crypto.randomUUID() + '@example.org'
   const password = crypto.randomUUID()
   const capture = async (name: string) => {
@@ -18,14 +25,22 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
   await page.goto('/events')
   await expect(page).toHaveURL(/\/login$/)
   await page.getByRole('link', { name: 'Create an account' }).click()
+  await heading('Create account')
   const credentials = async () => {
     await page.getByLabel('Email').fill(email)
     await page.getByLabel('Password').fill(password)
   }
   await credentials()
-  await page.getByRole('button', { name: 'Create account' }).click()
+  const [registered, loggedIn] = await Promise.all([
+    page.waitForResponse('**/api/auth/register'),
+    page.waitForResponse('**/api/auth/login'),
+    page.getByRole('button', { name: 'Create account' }).click(),
+  ])
+  expect(registered.status()).toBe(201)
+  expect(loggedIn.status()).toBe(200)
   await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
   await page.getByRole('button', { name: 'Sign out' }).click()
+  await heading('Sign in')
   await credentials()
   await page.getByLabel('Password').fill(crypto.randomUUID())
   await page.getByRole('button', { name: 'Sign in' }).click()
@@ -50,9 +65,13 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
   await send('/api/events')
   await send('/api/events')
   await page.getByRole('button', { name: 'Batch' }).click()
+  await expect(
+    page.getByText('POST /api/events/batch', { exact: true }),
+  ).toBeVisible()
   await send('/api/events/batch')
   await capture('simulator')
   await page.getByRole('link', { name: 'Events', exact: true }).click()
+  await heading('Event explorer')
   await expect(async () => {
     await page.getByRole('button', { name: 'Refresh' }).click()
     await expect(page.locator('tbody tr')).toHaveCount(3, { timeout: 1800 })
@@ -64,6 +83,7 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
   await expect(page.locator('pre')).toContainText('/guides')
   await capture('explorer')
   await page.getByRole('link', { name: 'Dashboard' }).click()
+  await heading('Dashboard')
   await expect(async () => {
     await page.getByRole('button', { name: 'Refresh' }).first().click()
     await expect(page.locator('.stats strong').first()).toHaveText('3', {
@@ -86,6 +106,7 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
   await page.clock.install()
   // The session began before the clock was installed. Reauthenticate to start its timer.
   await page.getByRole('button', { name: 'Sign out' }).click()
+  await heading('Sign in')
   await credentials()
   await page.getByRole('button', { name: 'Sign in' }).click()
   await expect(page.getByRole('heading', { name: 'Analytics' })).toBeVisible()
