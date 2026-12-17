@@ -49,3 +49,12 @@ Recharts shows the eight largest categories. Axios cancels obsolete reads and re
 Production build passed. Vitest       Tests  3 passed (3)
 
 Files: docs/PROGRESS.md, docs/phases/13.md, frontend/src/Dashboard.tsx, frontend/src/dashboard.test.tsx, frontend/src/main.tsx, frontend/src/ui.css
+Implementation: 46b5ae2
+
+## Phase 14 · [inspect paginated event history and JSON payloads](phases/14.md)
+
+Server-side exact type filtering and offset pages retain account boundaries. Clipboard writes require a secure context. The API supplies no page count.
+
+Production build passed. Vitest       Tests  4 passed (4)
+
+Files: docs/API.md, docs/PROGRESS.md, docs/phases/14.md, frontend/src/Explorer.tsx, frontend/src/Shell.tsx, frontend/src/explorer.test.tsx, frontend/src/main.tsx, frontend/src/ui.css, frontend/vite.config.ts

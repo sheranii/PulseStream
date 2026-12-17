@@ -6,5 +6,5 @@ const backend = process.env.PULSE_BACKEND || 'http://localhost:8080'
 export default defineConfig({
   plugins: [react(), tailwind()],
   server: { proxy: { '/api/': backend, '^/actuator/health$': backend } },
-  test: { environment: 'jsdom', include: ['src/**/*.test.tsx'] }
+  test: { environment: 'jsdom', maxWorkers: 2, include: ['src/**/*.test.tsx'] }
 })
