@@ -29,7 +29,7 @@ interface Accounts extends JpaRepository<Account, UUID> {
 @RequestMapping("/api/auth")
 record Auth(Accounts accounts, PasswordEncoder encoder, JwtEncoder tokens) {
     record Credentials(@NotBlank @Email @Size(max=254) String email,
-                       @NotNull @Size(min=12,max=128) String password) {}
+                       @NotBlank @Size(min=12,max=128) String password) {}
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)

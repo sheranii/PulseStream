@@ -17,6 +17,18 @@ class HealthTest {
     @org.springframework.test.context.bean.override.mockito.MockitoBean Store store;
     @org.springframework.test.context.bean.override.mockito.MockitoBean org.springframework.jdbc.core.JdbcTemplate jdbc;
 
+    @Test void authenticationBoundaries(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+            .post("/api/auth/login").contentType("application/json").content(" ".repeat(8193)))
+            .andExpect(status().isPayloadTooLarge());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+            .post("/api/auth/register").contentType("application/json").content("""
+                {"email":"demo@example.org","password":"             "}
+                """)).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/analytics").header("Authorization","Bearer invalid"))
+            .andExpect(status().isUnauthorized());
+    }
+
     @Test void live(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/actuator/health/liveness").header("X-Correlation-ID","abc")).andExpect(header().string("X-Correlation-ID","abc")).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("UP"));

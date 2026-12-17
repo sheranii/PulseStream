@@ -1,10 +1,31 @@
 package io.pulse;
 import java.util.*;
+import java.time.Instant;
+import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class AuthTest {
+    @Test void requiresValidAccountAndExpiry() {
+        var security = new Security();
+        var key = security.key(Base64.getEncoder().encodeToString(new byte[32]));
+        var decoder = security.decoder(key);
+        var header = JwsHeader.with(MacAlgorithm.HS256).build();
+        String id = UUID.randomUUID().toString();
+        Instant now = Instant.now();
+        for (var claims : List.of(
+                JwtClaimsSet.builder().issuer("pulse").subject(id).build(),
+                JwtClaimsSet.builder().issuer("pulse").subject("bad").expiresAt(now.plusSeconds(60)).build(),
+                JwtClaimsSet.builder().issuer("other").subject(id).expiresAt(now.plusSeconds(60)).build(),
+                JwtClaimsSet.builder().issuer("pulse").subject(id).issuedAt(now.minusSeconds(300))
+                    .expiresAt(now.minusSeconds(180)).build())) {
+            var token = security.encoder(key).encode(JwtEncoderParameters.from(header,claims));
+            assertThrows(JwtException.class, () -> decoder.decode(token.getTokenValue()));
+        }
+    }
+
     @Test void roundTrip() {
         Security security = new Security();
         var key = security.key(Base64.getEncoder().encodeToString(new byte[32]));
