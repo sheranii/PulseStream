@@ -40,3 +40,12 @@ Memory-only JWT sessions clear on reload, logout, expiry or an authenticated 401
 Production build passed. Vitest       Tests  2 passed (2)
 
 Files: docs/PROGRESS.md, docs/SECURITY.md, docs/phases/12.md, frontend/src/Auth.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/session.test.tsx, frontend/src/session.ts, frontend/src/ui.css
+Implementation: 1306779
+
+## Phase 13 · [display account counts and recent stored events](phases/13.md)
+
+Recharts shows the eight largest categories. Axios cancels obsolete reads and refreshes counts and history independently. Timestamps record fetch time, not Kafka offsets.
+
+Production build passed. Vitest       Tests  3 passed (3)
+
+Files: docs/PROGRESS.md, docs/phases/13.md, frontend/src/Dashboard.tsx, frontend/src/dashboard.test.tsx, frontend/src/main.tsx, frontend/src/ui.css

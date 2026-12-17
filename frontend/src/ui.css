@@ -70,3 +70,15 @@ aside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;pa
 aside nav{grid-column:1/-1;display:flex;overflow-x:auto;white-space:nowrap}
 .account{grid-row:1;grid-column:2;border:0;padding:0}.account small{display:none}
 }
+
+.stats{display:flex;gap:12%;align-items:center;flex-wrap:wrap;row-gap:14px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.stats strong{display:block;color:var(--ink);font-size:30px;font-weight:600;letter-spacing:-.04em}
+.stats a{margin-left:auto}
+h2 small{margin-left:8px;font-weight:450;letter-spacing:0;font-size:12px}
+.scroll{overflow:auto;min-width:0}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+th,td{padding:12px;border-bottom:1px solid var(--line);font-size:13px}
+th{font-weight:550;color:var(--muted);background:var(--shade);font-size:12px}
+tr:hover td{background:var(--bg)}
+.empty{display:grid;justify-items:center;padding:35px 0;gap:12px;text-align:center}
+.empty svg.lucide{color:var(--accent)}

@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import '@fontsource-variable/inter/index.css'
 import './ui.css'
+import { Dashboard } from './Dashboard'
 import { Auth,Landing } from './Auth'
 import { Shell,Public } from './Shell'
 
@@ -16,6 +17,6 @@ createRoot(document.getElementById('root')!).render(
       <Route path="*" element={<Landing/>}/>
     </Route>
     <Route element={<Shell/>}>
-      <Route path="dashboard" element={<Landing/>}/>
+      <Route path="dashboard" element={<Dashboard/>}/>
   </Route></Routes></BrowserRouter>
 )
