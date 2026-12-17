@@ -1,10 +1,36 @@
 # Verification
-Run `mvn clean verify` with Java 21. JUnit and Mockito cover hashing and token decoding, web authorization and liveness, nested constraints, IDs, JSON round trip, partition alignment and paging bounds. The Boot test replaces persistence collaborators and disables broker startup.
 
-With Docker running, use `mvn "-Dintegration=true" clean verify`. PipelineTest starts three containers and uses MockMvc to check signup, login, duplicate delivery, counts and tenant isolation. It waits for the last same-key record before checking totals. It also checks filtered reads, positive Redis key lifetimes, quota rejection, and a malformed Kafka record reaching the matching DLT partition. GitHub Actions enables the suite, starts Compose, polls health and runs the PowerShell demo on the runner. Check Surefire XML for skips.
+GitHub Actions on GitHub-hosted Ubuntu runners (`ubuntu-latest`) is the official integration testing environment. The [Verify workflow](../.github/workflows/ci.yml) runs on pushes and pull requests with Temurin 21. The README badge reflects the complete workflow on `main`.
 
-## Docker acceptance checklist
-1. Run the integration command above. Confirm both PipelineTest methods execute without skips. This suite uses MockMvc and real dependencies.
-2. Run scripts/start.ps1 from the repository root. Check docker compose ps, then run scripts/demo.ps1. This exercises HTTP and the packaged app. Expect one view, one click and a filtered row matching the submitted ID.
-3. Use a disposable account to repeat a single ID, check duplicate registration (409), incorrect login (401), and history after an app restart. Confirm actual PostgreSQL indexes and inspect EXPLAIN ANALYZE on representative data.
-4. On disposable infrastructure stop Redis and confirm ingestion returns 503 while authenticated analytics still reads SQL. Stop the broker and check that an unconfirmed send never yields 202. Restore services, replay a known ID and verify one row. Verify Prometheus target health and Grafana time series. The restart, failure drills, query plans and visual checks are manual.
+## Recorded CI results
+
+| Commit and run | Maven suite | Compose and HTTP smoke test | Workflow |
+|---|---|---|---|
+| [a5bc111](https://github.com/sheranii/PulseStream/actions/runs/50124301650) | 15 passed, 0 skipped | Kafka exited during startup before HTTP checks | Failed |
+| [7891de2](https://github.com/sheranii/PulseStream/actions/runs/50128019225) | 15 passed, 0 skipped, 0 failures or errors | Stack started, health and demo assertions passed | Passed |
+
+The initial failure log identified the broker exit without a root-cause trace. Commit `7891de2` mounts the broker volume at `/var/lib/kafka/data`, the directory prepared for the non-root user in the [Apache Kafka 3.9.1 image](https://github.com/apache/kafka/blob/3.9.1/docker/jvm/Dockerfile#L66-L85). The workflow also reports container status and broker logs on failure.
+
+## What each stage verifies
+
+1. **Maven** compiles the application, runs JUnit and Mockito tests, and packages the executable JAR. The default suite covers authentication, request validation, event serialization, recovery routing, cache fallback, quota boundaries, pagination, health, OpenAPI and metrics.
+2. **Testcontainers** runs within Maven when `integration=true`. [PipelineTest](../src/test/java/io/pulse/PipelineTest.java) uses MockMvc with PostgreSQL, Redis and Kafka. One test checks registration, login, duplicate delivery, filtered history, counts, account isolation, Redis key lifetimes and quota rejection. The other sends malformed JSON and checks its key, value and partition on the dead-letter topic.
+3. **Compose** validates configuration, builds the application image and starts the stack. The runner polls Actuator health and invokes [demo.ps1](../scripts/demo.ps1) over HTTP. The demo checks counts and a filtered event ID after submitting a duplicate.
+
+## Reproduction
+
+Use JDK 21 and Maven 3.9. The second command requires a Docker engine.
+
+```sh
+mvn clean verify
+mvn "-Dintegration=true" clean verify
+```
+
+The first command excludes the two container tests. For the full suite, confirm both PipelineTest methods ran in the Maven summary or `target/surefire-reports`. To reproduce the packaged HTTP check, follow [deployment](DEPLOYMENT.md) and run `./scripts/demo.ps1` in PowerShell.
+
+## Additional checks before production
+
+- Measure query plans and latency with representative event volumes. Validate offset recovery across restarts and failed dead-letter publication.
+- Exercise Redis and broker outages on disposable infrastructure. Verify the SQL fallback, ingestion failure responses and duplicate-safe replay.
+- Check Prometheus scrape targets and Grafana panels. An HTTP health response alone cannot establish dashboard correctness or consumer progress.
+- Review [security controls](SECURITY.md) and the [single-node deployment limits](SYSTEM_DESIGN.md).

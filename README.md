@@ -1,22 +1,38 @@
 # PulseStream
-Submit authenticated events, replay client IDs safely and query account-level activity. Java 21 · Spring Boot · Kafka · PostgreSQL · Redis.
 
-## Run locally
-From this directory with Docker Desktop running in Linux container mode, open PowerShell and run
+[![CI build status](https://github.com/sheranii/PulseStream/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sheranii/PulseStream/actions/workflows/ci.yml)
+
+PulseStream is a Java 21 and Spring Boot service for collecting events and querying account-level activity. Clients can retry a submission with the same event ID without inflating the stored count.
+
+## How an event moves through the system
+
+1. The REST API authenticates the caller, validates the batch and checks the account's Redis quota.
+2. Kafka acknowledges the submitted records before the API returns HTTP 202. The consumer writes each event to PostgreSQL under a unique account and event ID pair.
+3. Clients query filtered history and counts. Counts can lag behind ingestion by the consumer delay plus a ten-second cache lifetime.
+
+The [architecture](docs/HLD.md), [schema](docs/DATABASE.md) and [delivery guarantees](docs/KAFKA.md) explain the consistency and recovery trade-offs.
+
+## Continuous integration
+
+GitHub Actions on Ubuntu is the official integration testing environment. The [Verify workflow](.github/workflows/ci.yml) runs the Maven suite against PostgreSQL, Kafka and Redis through Testcontainers, then builds the Compose stack and exercises the packaged API over HTTP.
+
+[Verification results](docs/TESTING.md) distinguish integration tests from deployment checks. The badge tracks the entire workflow on `main`.
+
+## Run the demo
+
+With Docker Compose v2 and PowerShell, run these commands from the repository root.
+
 ```powershell
 ./scripts/start.ps1
 ./scripts/demo.ps1
 ```
-Startup creates an ignored .env if missing. The demo creates a temporary-use account and sends three records with two unique IDs. Expect one page.view and one button.click. The account and events persist. Stop with `docker compose down`.
 
-Open [Swagger UI](http://localhost:8080/swagger-ui.html), [health](http://localhost:8080/actuator/health), [Prometheus](http://localhost:9090) or [Grafana](http://localhost:3000). See [deployment](docs/DEPLOYMENT.md) for Bash and troubleshooting. Keep this single-node demo private.
+The startup script generates an ignored `.env` if needed. The demo creates an account and submits three records with two unique IDs. It checks for one `page.view`, one `button.click` and a matching history row. Stop with `docker compose down`. Named volumes retain the data.
 
-## Build
-Use JDK 21 and Maven 3.9. Run `mvn clean verify` locally and `mvn "-Dintegration=true" clean verify` with Docker. See [test coverage](docs/TESTING.md) and [actual phase results](docs/PROGRESS.md). Docker execution and remote CI remain unverified here.
+Open [Swagger UI](http://localhost:8080/swagger-ui.html), [health](http://localhost:8080/actuator/health), [Prometheus](http://localhost:9090) or [Grafana](http://localhost:3000). See [deployment](docs/DEPLOYMENT.md) for Bash instructions and [security](docs/SECURITY.md) before exposing any service.
 
-See the [technical audit](docs/PROJECT_AUDIT.md) for verification scope and outstanding risks.
+## Engineering notes
 
-## Walkthrough
-1. [Requirements](docs/REQUIREMENTS.md), [architecture](docs/HLD.md), [classes](docs/LLD.md) and [schema](docs/DATABASE.md)
-2. [Security](docs/SECURITY.md), [HTTP examples](docs/API.md) and [delivery guarantees](docs/KAFKA.md)
-3. [Scaling discussion](docs/SYSTEM_DESIGN.md), [decisions](docs/decisions/), [phase notes](docs/phases/) and [interview questions](docs/INTERVIEW_PREP.md)
+- [Requirements](docs/REQUIREMENTS.md) · [API examples](docs/API.md) · [Class diagram](docs/LLD.md)
+- [Design trade-offs](docs/SYSTEM_DESIGN.md) · [Architecture decisions](docs/decisions/) · [Technical audit](docs/PROJECT_AUDIT.md)
+- [Implementation history](docs/PROGRESS.md) · [Design questions](docs/INTERVIEW_PREP.md)
