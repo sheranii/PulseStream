@@ -17,10 +17,11 @@ class HealthTest {
     @org.springframework.test.context.bean.override.mockito.MockitoBean org.springframework.jdbc.core.JdbcTemplate jdbc;
 
     @Test void live(@Autowired MockMvc mvc) throws Exception {
-        mvc.perform(get("/actuator/health/liveness")).andExpect(status().isOk())
+        mvc.perform(get("/actuator/health/liveness").header("X-Correlation-ID","abc")).andExpect(header().string("X-Correlation-ID","abc")).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("UP"));
         mvc.perform(get("/api/events")).andExpect(status().isUnauthorized());
     }
 }
+
 
 
