@@ -8,6 +8,12 @@ PulseStream is a full-stack console for submitting JSON events, inspecting store
 
 [Console architecture](docs/FRONTEND_LLD.md) · [API guide](docs/API.md) · [Verification](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
 
+![Account dashboard with persisted events](docs/screenshots/dashboard.png)
+
+[Overview](docs/screenshots/overview.png) · [Event explorer](docs/screenshots/explorer.png) · [Simulator](docs/screenshots/simulator.png) · [Dark analytics](docs/screenshots/analytics-dark.png) · [Mobile](docs/screenshots/analytics-mobile.png)
+
+Screenshots come from [Chromium on Ubuntu](https://github.com/sheranii/PulseStream/actions/runs/50136206312) using a disposable account and events submitted through the console. Public hosting is pending an authorized target.
+
 ## How an event moves through the system
 
 1. The REST API authenticates the caller, validates the batch and checks the account's Redis quota.
