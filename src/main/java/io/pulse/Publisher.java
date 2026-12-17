@@ -14,11 +14,26 @@ record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json,Quota quo
 
     String encode(Fact event) {
         try {
+            validatePayload(event.payload());
             byte[] bytes = json.writeValueAsBytes(event);
             if (bytes.length > 16384) throw new ResponseStatusException(HttpStatus.PAYLOAD_TOO_LARGE);
             return new String(bytes,java.nio.charset.StandardCharsets.UTF_8);
         } catch (JsonProcessingException e) {
             throw new IllegalArgumentException(e);
+        }
+    }
+
+    // PostgreSQL jsonb cannot store a NUL in a key or string value.
+    private static void validatePayload(com.fasterxml.jackson.databind.JsonNode node) {
+        if (node.isTextual() && node.textValue().indexOf('\0') >= 0)
+            throw new IllegalArgumentException();
+        if (node.isObject()) {
+            node.properties().forEach(entry -> {
+                if (entry.getKey().indexOf('\0') >= 0) throw new IllegalArgumentException();
+                validatePayload(entry.getValue());
+            });
+        } else if (node.isArray()) {
+            node.forEach(Publisher::validatePayload);
         }
     }
 
