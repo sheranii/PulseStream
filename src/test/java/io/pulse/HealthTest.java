@@ -7,12 +7,16 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties="spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration")
+@SpringBootTest(properties={"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration",
+    "JWT_SECRET=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "spring.kafka.listener.auto-startup=false","spring.kafka.admin.auto-create=false"})
 @AutoConfigureMockMvc
 class HealthTest {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean Accounts accounts;
+
     @Test void live(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/actuator/health/liveness")).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("UP"));
+        mvc.perform(get("/api/events")).andExpect(status().isUnauthorized());
     }
 }
-
