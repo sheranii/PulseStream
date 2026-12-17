@@ -15,7 +15,11 @@ flowchart LR
  Worker --> Store
  Worker -. errors .-> Recovery
  Security --> Reports
- Reports --> Cache
+ Reports --> Redis
+ Quota --> Redis
+ Reports --> PostgreSQL
+ Store --> PostgreSQL
+ Recovery --> Broker
 ```
 ## Future scaling
 Vertical scaling adds CPU or memory to a node. Horizontal scaling adds stateless instances behind a load balancer with readiness probes. Split workers when HTTP and consumer load diverge. Add partitions with a key migration plan to preserve ordering. Read replicas can reduce query load at the cost of staler reads. Preaggregate high-volume counts using a transaction tied to successful insertion.

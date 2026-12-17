@@ -14,6 +14,8 @@ Open [Swagger UI](http://localhost:8080/swagger-ui.html), [health](http://localh
 ## Build
 Use JDK 21 and Maven 3.9. Run `mvn clean verify` locally and `mvn "-Dintegration=true" clean verify` with Docker. See [test coverage](docs/TESTING.md) and [actual phase results](docs/PROGRESS.md). Docker execution and remote CI remain unverified here.
 
+See the [technical audit](docs/PROJECT_AUDIT.md) for verification scope and outstanding risks.
+
 ## Walkthrough
 1. [Requirements](docs/REQUIREMENTS.md), [architecture](docs/HLD.md), [classes](docs/LLD.md) and [schema](docs/DATABASE.md)
 2. [Security](docs/SECURITY.md), [HTTP examples](docs/API.md) and [delivery guarantees](docs/KAFKA.md)

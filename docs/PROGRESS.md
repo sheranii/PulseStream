@@ -82,5 +82,9 @@ Changed README.md, compose.yaml, docs/API.md, docs/DEPLOYMENT.md, docs/INTERVIEW
 Maven package passed. [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1 Docker verification pending.
 Implementation becf301
 
-## Final verification
+## Original phase verification
 Java 21 and Maven 3.9.11 clean verify succeeded. Seven tests passed and PipelineTest was skipped. Both PowerShell scripts parsed without errors. YAML and dashboard JSON parsed. No Docker CLI or engine was available. Live database migration, Kafka delivery and recovery, Redis quotas, the demo, image builds and dashboard rendering remain pending. No remote was configured, so GitHub Actions has not run.
+
+## Technical audit
+
+See [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for fixes d419523, 988f80c and 3650ff2. Clean verification passed 13 tests with both Docker methods skipped. Live deployment remains pending.
