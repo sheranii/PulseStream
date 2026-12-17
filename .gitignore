@@ -1,0 +1,14 @@
+target/
+.env*
+*.log
+*.zip
+amazon-corretto*/
+jdk*/
+apache-maven*/
+.idea/
+.vscode/
+*.iml
+.tools/
+*.jar
+*.pem
+*.key
