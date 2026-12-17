@@ -4,9 +4,12 @@ services:
     ports: ["127.0.0.1:8080:8080"]
     environment:
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      BROKERS: kafka:9092
       DB_URL: jdbc:postgresql://db:5432/pulse
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
     depends_on:
+      kafka:
+        condition: service_healthy
       db:
         condition: service_healthy
   db:
@@ -19,7 +22,28 @@ services:
       test: ["CMD-SHELL","pg_isready -U pulse"]
       interval: 3s
       retries: 20
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+    volumes: ["broker:/tmp/kraft-combined-logs"]
+    healthcheck:
+      test: ["CMD-SHELL","/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
 volumes:
+  broker:
   data:
+
 
 

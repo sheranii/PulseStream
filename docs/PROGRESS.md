@@ -32,3 +32,11 @@ The API validates before sending and waits for broker acknowledgments. A failed 
 Changed docs/API.md, docs/PROGRESS.md, docs/phases/4.md, pom.xml, src/main/java/io/pulse/Events.java, src/main/java/io/pulse/Publisher.java, src/main/resources/application.properties, src/test/java/io/pulse/EventsTest.java
 
 Maven package passed. [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation d48d919
+
+## 5 feat: consume partitioned events into PostgreSQL
+Kafka groups divide three partitions. JDBC persists facts independently of HTTP threads. Broker failure recovery comes next.
+
+Changed compose.yaml, docs/KAFKA.md, docs/PROGRESS.md, docs/phases/5.md, src/main/java/io/pulse/Store.java, src/main/java/io/pulse/Worker.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java, src/test/java/io/pulse/WorkerTest.java
+
+Maven package passed. [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.

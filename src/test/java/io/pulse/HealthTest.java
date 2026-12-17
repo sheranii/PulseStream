@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 class HealthTest {
     @org.springframework.test.context.bean.override.mockito.MockitoBean Accounts accounts;
+    @org.springframework.test.context.bean.override.mockito.MockitoBean Store store;
 
     @Test void live(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/actuator/health/liveness")).andExpect(status().isOk())
@@ -20,3 +21,4 @@ class HealthTest {
         mvc.perform(get("/api/events")).andExpect(status().isUnauthorized());
     }
 }
+
