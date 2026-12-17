@@ -34,3 +34,6 @@ The first command excludes the two container tests. For the full suite, confirm 
 - Exercise Redis and broker outages on disposable infrastructure. Verify the SQL fallback, ingestion failure responses and duplicate-safe replay.
 - Check Prometheus scrape targets and Grafana panels. An HTTP health response alone cannot establish dashboard correctness or consumer progress.
 - Review [security controls](SECURITY.md) and the [single-node deployment limits](SYSTEM_DESIGN.md).
+
+## Browser verification
+See the [pipeline](CI.md). From frontend run `npm ci`, `npm test` and `npm run build`. With Compose running, install Chromium via `npx playwright install chromium` and run `npm run e2e`. The browser test creates a disposable account and checks the redirect, invalid login, successful login, JSON validation, single and batch submission, duplicate-safe history, exact filtering, counts, aggregate health, theme, mobile overflow and session expiry. PULSE_URL optionally points to an authorized test deployment. Do not run against production data.
