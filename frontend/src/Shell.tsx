@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Moon, Sun } from 'lucide-react'
+import { Link, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom'
+import { Moon, Sun, LayoutDashboard, LogOut } from 'lucide-react'
 
 export function Brand() {
   return <Link className="brand" to="/">
@@ -17,6 +17,25 @@ export function Theme() {
     setDark(!dark)
   }}>{dark?<Sun/>:<Moon/>}</button>
 }
-export function Shell() {
-  return <><header><Brand/><nav><NavLink to="/">Overview</NavLink></nav><Theme/></header><main><Outlet/></main></>
+import { useSession,signOut } from './session'
+
+export function Public(){
+  const session=useSession()
+  return <><header><Brand/><nav>
+    <NavLink to={session?'/dashboard':'/login'}>{session?'Console':'Sign in'}</NavLink>
+  </nav><Theme/></header><main><Outlet/></main></>
+}
+export function Shell(){
+  const session=useSession()
+  const {pathname}=useLocation()
+  if(!session)return <Navigate replace to="/login" state={{from:pathname}}/>
+  return <div className="frame">
+    <aside><Brand/><nav aria-label="Workspace">
+      <NavLink to="/dashboard"><LayoutDashboard/>Dashboard</NavLink>
+    </nav>
+    <div className="account"><small>{session.email}</small>
+      <div className="row"><Theme/><button onClick={()=>signOut()}><LogOut/>Sign out</button></div>
+    </div></aside>
+    <main key={session.email}><Outlet/></main>
+  </div>
 }

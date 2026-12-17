@@ -31,3 +31,12 @@ React Router provides navigation, Axios uses same-origin paths, and Tailwind sha
 Production build passed. Vitest       Tests  1 passed (1)
 
 Files: .gitignore, docs/FRONTEND.md, docs/phases/11.md, frontend/index.html, frontend/package-lock.json, frontend/package.json, frontend/src/Shell.tsx, frontend/src/api.ts, frontend/src/main.tsx, frontend/src/ui.css, frontend/src/ui.test.tsx, frontend/tsconfig.json, frontend/vite.config.ts
+Implementation: 2cc33c2
+
+## Phase 12 · [connect registration and protected routes to Spring Security](phases/12.md)
+
+Memory-only JWT sessions clear on reload, logout, expiry or an authenticated 401. The timer is a UX hint. Spring validates the signature. Tokens remain readable to injected scripts while active.
+
+Production build passed. Vitest       Tests  2 passed (2)
+
+Files: docs/PROGRESS.md, docs/SECURITY.md, docs/phases/12.md, frontend/src/Auth.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/session.test.tsx, frontend/src/session.ts, frontend/src/ui.css

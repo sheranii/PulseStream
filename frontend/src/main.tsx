@@ -2,12 +2,20 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import '@fontsource-variable/inter/index.css'
 import './ui.css'
-import { Shell } from './Shell'
+import { Auth,Landing } from './Auth'
+import { Shell,Public } from './Shell'
 
 document.documentElement.dataset.theme = localStorage.getItem('theme') ||
   (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter><Routes><Route element={<Shell/>}>
-    <Route index element={<h1>Event console</h1>}/>
+  <BrowserRouter><Routes>
+    <Route element={<Public/>}>
+      <Route index element={<Landing/>}/>
+      <Route path="login" element={<Auth key="login"/>}/>
+      <Route path="register" element={<Auth key="register" register/>}/>
+      <Route path="*" element={<Landing/>}/>
+    </Route>
+    <Route element={<Shell/>}>
+      <Route path="dashboard" element={<Landing/>}/>
   </Route></Routes></BrowserRouter>
 )
