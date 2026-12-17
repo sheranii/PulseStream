@@ -183,3 +183,19 @@ Source checkpoint 216c881 matched origin/main. Selected OCI Always Free A1 as th
 - Broader browser accessibility review, load testing, outage recovery drills and monitoring verification remain open.
 
 No critical blocker was observed in the completed Ubuntu run. The checkpoint following 33c232c contains documentation and screenshots only.
+
+## Distributed free-tier feasibility · 2026-12-18
+
+Decision at c46e61c: blocked before provisioning. No provider accounts, billing, secrets, routing or application configuration changed. No public URLs verified. These are advertised allowances, not confirmation of account access or remaining quota.
+
+| Service | Evidence and constraint |
+|---|---|
+| Vercel | [Hobby](https://vercel.com/docs/plans/hobby) includes 100 GB fast transfer and one million CDN requests. [Terms](https://vercel.com/legal/terms) require age 16+ and personal or noncommercial Hobby use. A static build alone omits the Nginx security boundary. |
+| Render | [Free compute](https://render.com/pricing) provides 512 MB. [Free web services](https://render.com/docs/free) share 750 hours per workspace monthly and sleep after 15 minutes without inbound traffic. The co-located Kafka consumer pauses too. |
+| Neon | [Free PostgreSQL](https://neon.com/pricing) lists 100 CU-hours and 1 GB storage per project, with idle suspension after five minutes. |
+| Upstash | [Free Redis](https://upstash.com/pricing/redis) lists 250 MB, 10 GB monthly bandwidth and 500,000 monthly commands. [Terms](https://upstash.com/trust/terms) require users to be at least 18. Eligibility is a release gate. |
+| Aiven | [Free Kafka](https://aiven.io/free-kafka) exists, limited to one per organization, five topics, two partitions per topic and up to three days of retention. Idle shutdown discards topic data. Worker.java and Recovery.java request three partitions each. The current topology does not fit. |
+
+Java 21 with -XX:MaxRAM=512m reported a default maximum heap of 134217728 bytes (128 MiB). This measures JVM sizing only. Application peak memory, native overhead and startup under a hard 512 MB limit remain unverified.
+
+Resume only after confirming provider eligibility and an approved no-cost topology that supports the topic layout and required consumer availability. Request authorized provider connections and confirm quotas before provisioning. Validate JVM startup and peak memory under the target limits. Then enforce same-origin HTTPS routing, authentication throttling, private monitoring, runtime-only secrets, least-privilege database access and authenticated TLS to all managed services. Complete the external checks in TESTING.md before publishing URLs.
