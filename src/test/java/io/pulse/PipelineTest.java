@@ -3,6 +3,13 @@ package io.pulse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.util.*;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +49,32 @@ class PipelineTest {
     @Autowired MockMvc api;
     @Autowired ObjectMapper json;
 
+    @Autowired StringRedisTemplate cache;
+    @Autowired KafkaTemplate<String,String> producer;
+    @Autowired JwtDecoder decoder;
+
+    @Test void malformedRecordReachesMatchingDeadLetterPartition() throws Exception {
+        var partition = new TopicPartition(Recovery.DLT,1);
+        var config = Map.<String,Object>of("bootstrap.servers",kafka.getBootstrapServers(),
+            "enable.auto.commit",false);
+        try (var reader = new KafkaConsumer<>(config,new StringDeserializer(),new StringDeserializer())) {
+            reader.assign(List.of(partition));
+            reader.seekToBeginning(List.of(partition));
+            String key = UUID.randomUUID().toString();
+            producer.send(Publisher.TOPIC,1,key,"invalid-json").get(20,java.util.concurrent.TimeUnit.SECONDS);
+            long deadline = System.nanoTime()+Duration.ofSeconds(45).toNanos();
+            while (System.nanoTime()<deadline) {
+                for (var record : reader.poll(Duration.ofSeconds(1))) {
+                    if (key.equals(record.key())) {
+                        assertEquals("invalid-json",record.value());
+                        return;
+                    }
+                }
+            }
+            fail("No matching dead letter within 45 seconds");
+        }
+    }
+
     String signup() throws Exception {
         String body = json.writeValueAsString(Map.of("email",UUID.randomUUID()+"@example.org",
             "password",UUID.randomUUID().toString()));
@@ -65,7 +98,20 @@ class PipelineTest {
                 .andExpect(jsonPath("$[?(@.kind == 'click')]").isNotEmpty()));
         api.perform(get("/api/analytics").header("Authorization",user))
             .andExpect(status().isOk()).andExpect(jsonPath("$.view").value(1));
-        api.perform(get("/api/events").header("Authorization",signup()))
+        String owner = decoder.decode(user.substring("Bearer ".length())).getSubject();
+        assertEquals("3",cache.opsForValue().get("quota:"+owner));
+        assertTrue(cache.getExpire("quota:"+owner)>0);
+        assertTrue(cache.getExpire("counts:"+owner)>0);
+        cache.opsForValue().set("quota:"+owner,"600",Duration.ofMinutes(1));
+        api.perform(post("/api/events").header("Authorization",user)
+            .contentType("application/json").content(json.writeValueAsString(first)))
+            .andExpect(status().isTooManyRequests());
+        api.perform(get("/api/events").param("kind","view").param("size","1")
+            .header("Authorization",user)).andExpect(jsonPath("$[0].id").value(first.get("id").toString()));
+        String other = signup();
+        api.perform(get("/api/analytics").header("Authorization",other))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.view").doesNotExist());
+        api.perform(get("/api/events").header("Authorization",other))
             .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
 }
