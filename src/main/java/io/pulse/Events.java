@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name="jwt")
 @RestController
 @RequestMapping("/api/events")
 record Events(Publisher publisher) {

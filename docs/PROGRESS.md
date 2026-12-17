@@ -72,3 +72,11 @@ Testcontainers isolates PostgreSQL, Redis and Kafka. CI enables integration expl
 Changed .github/workflows/ci.yml, docs/PROGRESS.md, docs/TESTING.md, docs/phases/9.md, pom.xml, src/test/java/io/pulse/PipelineTest.java
 
 Maven package passed. [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1 Docker verification pending.
+Implementation 22dec4c
+
+## 10 docs: deliver demo workflow and verified API reference
+The demo resends one UUID to explain idempotency. Clean verification includes API documentation and metrics checks. Docker startup, dashboards and integration remain unverified.
+
+Changed README.md, compose.yaml, docs/API.md, docs/DEPLOYMENT.md, docs/INTERVIEW_PREP.md, docs/PROGRESS.md, docs/SYSTEM_DESIGN.md, docs/decisions/001-storage.md, docs/decisions/002-runtime.md, docs/phases/10.md, scripts/demo.ps1, scripts/start.ps1, src/main/java/io/pulse/ApiDocs.java, src/main/java/io/pulse/Events.java, src/main/java/io/pulse/Publisher.java, src/main/java/io/pulse/Reports.java, src/main/java/io/pulse/Security.java, src/test/java/io/pulse/HealthTest.java, src/test/java/io/pulse/WorkerTest.java
+
+Maven package passed. [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1 Docker verification pending.

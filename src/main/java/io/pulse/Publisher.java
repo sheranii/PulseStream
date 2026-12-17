@@ -35,4 +35,3 @@ record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json,Quota quo
         }
     }
 }
-

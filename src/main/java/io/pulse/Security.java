@@ -38,4 +38,3 @@ class Security {
             .oauth2ResourceServer(s -> s.jwt(j -> {})).build();
     }
 }
-

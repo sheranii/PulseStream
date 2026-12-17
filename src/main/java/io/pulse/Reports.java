@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.MediaType;
 import org.springframework.dao.DataAccessException;
 
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name="jwt")
 @RestController
 @RequestMapping("/api")
 record Reports(JdbcTemplate jdbc,StringRedisTemplate redis) {
