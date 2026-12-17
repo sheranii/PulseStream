@@ -10,7 +10,8 @@ class WorkerTest {
         var json = new ObjectMapper().findAndRegisterModules();
         var fact = new Fact(UUID.randomUUID(),UUID.randomUUID(),"view",Instant.now(),Instant.now(),json.createObjectNode());
         var store = mock(Store.class);
-        new Worker(store,json).handle(new Publisher(null,json).encode(fact));
+        new Worker(store,json).handle(new Publisher(null,json,null).encode(fact));
         verify(store).save(fact);
     }
 }
+

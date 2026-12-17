@@ -1,13 +1,22 @@
 services:
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      retries: 20
   app:
     build: .
     ports: ["127.0.0.1:8080:8080"]
     environment:
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      REDIS_HOST: redis
       BROKERS: kafka:9092
       DB_URL: jdbc:postgresql://db:5432/pulse
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
     depends_on:
+      redis:
+        condition: service_healthy
       kafka:
         condition: service_healthy
       db:
@@ -44,6 +53,7 @@ services:
 volumes:
   broker:
   data:
+
 
 
 

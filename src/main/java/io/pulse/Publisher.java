@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 @Component
-record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json) {
+record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json,Quota quota) {
     static final String TOPIC = "events.v1";
 
     String encode(Fact event) {
@@ -24,6 +24,7 @@ record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json) {
 
     void publish(List<Fact> events) {
         var values = events.stream().map(this::encode).toList();
+        quota.check(events.getFirst().owner().toString(),events.size());
         try {
             var sends = new ArrayList<CompletableFuture<?>>();
             for(int i=0;i<values.size();i++)
@@ -34,3 +35,4 @@ record Publisher(KafkaTemplate<String,String> kafka, ObjectMapper json) {
         }
     }
 }
+
