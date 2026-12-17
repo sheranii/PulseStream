@@ -13,8 +13,10 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B -ntp -Dintegration=true clean verify
-      - run: |
+      - name: Verify application and Testcontainers integration
+        run: mvn -B -ntp -Dintegration=true clean verify
+      - name: Build and smoke-test the Compose stack
+        run: |
           export DB_PASSWORD=$(openssl rand -hex 24)
           export JWT_SECRET=$(openssl rand -base64 32)
           export GRAFANA_PASSWORD=$(openssl rand -hex 24)
@@ -22,3 +24,8 @@ jobs:
           docker compose up -d --build
           curl -fsS --retry 40 --retry-delay 3 --retry-all-errors http://localhost:8080/actuator/health
           pwsh -NoProfile -File ./scripts/demo.ps1
+      - name: Report container status and broker diagnostics
+        if: failure()
+        run: |
+          docker ps -a --format 'table {{.Names}}\t{{.Status}}'
+          docker logs --tail 100 pulsestream-kafka-1 2>&1 || true
