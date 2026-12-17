@@ -64,3 +64,11 @@ Structured console logs use request IDs. Prometheus scrapes Actuator locally. Da
 Changed compose.yaml, docs/PROGRESS.md, docs/SECURITY.md, docs/phases/8.md, ops/dashboards/pulse.json, ops/prometheus.yml, ops/provisioning/dashboards/provider.yml, ops/provisioning/datasources/source.yml, pom.xml, src/main/java/io/pulse/Correlation.java, src/main/java/io/pulse/Security.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java
 
 Maven package passed. [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation 7151c84
+
+## 9 test: exercise authenticated pipeline in container CI
+Testcontainers isolates PostgreSQL, Redis and Kafka. CI enables integration explicitly. Local Maven runs skip PipelineTest without the integration flag.
+
+Changed .github/workflows/ci.yml, docs/PROGRESS.md, docs/TESTING.md, docs/phases/9.md, pom.xml, src/test/java/io/pulse/PipelineTest.java
+
+Maven package passed. [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 1 Docker verification pending.
