@@ -4,3 +4,6 @@ Security.java allows public signup, login, probes and API documentation. Statele
 Only use this stack locally. Before public access require TLS, edge authentication throttles, payload limits, secret rotation, private infrastructure networks and restricted metrics. Duplicate registration reveals email existence. Never send sensitive content in events.
 ## Observability
 Prometheus is public on the local application port. Block /actuator/prometheus at any external gateway. Correlation.java validates a short X-Correlation-ID, echoes it and clears MDC after each HTTP request. Use event UUIDs across the asynchronous boundary. No request bodies or bearer tokens belong in logs.
+
+## Browser sessions
+The console keeps the token in module memory for a single page lifetime. Only the theme goes into localStorage. Reload, logout, expiry and authenticated 401 responses clear access. Parsing exp drives navigation only. Spring validates identity and ownership. Unlike a cookie session this avoids ambient credentials, but active XSS could still read tokens. No refresh token or server-side logout is implemented.
