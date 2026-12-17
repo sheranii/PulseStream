@@ -13,6 +13,19 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Verify console dependencies, components and production build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
       - name: Verify application and Testcontainers integration
         run: mvn -B -ntp -Dintegration=true clean verify
       - name: Build and smoke-test the Compose stack
@@ -24,6 +37,16 @@ jobs:
           docker compose up -d --build
           curl -fsS --retry 40 --retry-delay 3 --retry-all-errors http://localhost:8080/actuator/health
           pwsh -NoProfile -File ./scripts/demo.ps1
+      - name: Exercise authenticated browser workflow
+        working-directory: frontend
+        run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: console-screenshots
+          path: frontend/screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 7
       - name: Report container status and broker diagnostics
         if: failure()
         run: |

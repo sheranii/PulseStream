@@ -7,3 +7,6 @@ Prometheus is public on the local application port. Block /actuator/prometheus a
 
 ## Browser sessions
 The console keeps the token in module memory for a single page lifetime. Only the theme goes into localStorage. Reload, logout, expiry and authenticated 401 responses clear access. Parsing exp drives navigation only. Spring validates identity and ownership. Unlike a cookie session this avoids ambient credentials, but active XSS could still read tokens. No refresh token or server-side logout is implemented.
+
+## Console gateway
+Nginx exposes the SPA, /api/ and aggregate /actuator/health. Authentication requests share a per-client IP limit of ten per minute with burst capacity ten. An upstream proxy must apply its own client controls. The gateway sets a content security policy and runs without root privileges. Vite development proxying is not a security boundary. Direct backend and monitoring ports remain loopback-only. Never publish port 8080 externally.

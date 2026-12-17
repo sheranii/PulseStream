@@ -1,4 +1,12 @@
 services:
+  console:
+    build: ./frontend
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      - app
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
   redis:
     image: redis:7.4-alpine
     healthcheck:

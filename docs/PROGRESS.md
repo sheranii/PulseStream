@@ -94,3 +94,12 @@ React lazy routes defer chart code until needed. Tailwind utilities and theme va
 Production build passed. Vitest       Tests  7 passed (7)
 
 Files: docs/PROGRESS.md, docs/REQUIREMENTS.md, docs/UI_DESIGN.md, docs/phases/18.md, frontend/src/Analytics.tsx, frontend/src/Dashboard.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/ui.css
+Implementation: fe59ce7
+
+## Phase 19 · [verify the packaged React console against the Compose pipeline](phases/19.md)
+
+Nginx serves the Vite build and restricts upstream routes. Playwright exercises the real API and captures screenshots. The commit defines the browser gate. Ubuntu execution evidence follows in the release report.
+
+Production build passed. Vitest       Tests  7 passed (7)
+
+Files: .github/workflows/ci.yml, .gitignore, compose.yaml, docs/CI.md, docs/PROGRESS.md, docs/SECURITY.md, docs/TESTING.md, docs/phases/19.md, frontend/.dockerignore, frontend/Dockerfile, frontend/e2e/console.spec.ts, frontend/index.html, frontend/nginx.conf, frontend/playwright.config.ts, frontend/src/Analytics.tsx, frontend/src/Auth.tsx, frontend/src/Dashboard.tsx, frontend/src/Explorer.tsx, frontend/src/Guide.tsx, frontend/src/Shell.tsx, frontend/src/Simulator.tsx, frontend/src/analytics.test.tsx, frontend/src/api.ts, frontend/src/dashboard.test.tsx, frontend/src/explorer.test.tsx, frontend/src/guide.test.tsx, frontend/src/main.tsx, frontend/src/session.test.tsx, frontend/src/session.ts, frontend/src/simulator.test.tsx, frontend/src/ui.css, frontend/src/ui.test.tsx, frontend/tsconfig.json, frontend/vite.config.ts
