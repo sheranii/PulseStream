@@ -40,3 +40,11 @@ Kafka groups divide three partitions. JDBC persists facts independently of HTTP 
 Changed compose.yaml, docs/KAFKA.md, docs/PROGRESS.md, docs/phases/5.md, src/main/java/io/pulse/Store.java, src/main/java/io/pulse/Worker.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java, src/test/java/io/pulse/WorkerTest.java
 
 Maven package passed. [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation 4136af7
+
+## 6 feat: retry transient failures and quarantine dead letters
+Fixed backoff bounds retries. Conflict-safe inserts provide idempotent storage. Replay requires operator review.
+
+Changed docs/KAFKA.md, docs/PROGRESS.md, docs/phases/6.md, src/main/java/io/pulse/Recovery.java, src/test/java/io/pulse/RecoveryTest.java
+
+Maven package passed. [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
