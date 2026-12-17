@@ -166,7 +166,17 @@ Implementation [b504295](https://github.com/sheranii/PulseStream/commit/b504295)
 
 [Run 50135197813](https://github.com/sheranii/PulseStream/actions/runs/50135197813) passed all layers. Screenshot inspection revealed a partially visible phone tab. Commit `33c232c` adjusted ui.css, console.spec.ts and UI_DESIGN.md. [Run 50136206312](https://github.com/sheranii/PulseStream/actions/runs/50136206312) verified the updated layout and simulator refresh. Eight frontend tests, 15 backend tests and the Chromium journey passed. The README and testing report reference the six PNGs under docs/screenshots. No public URL is claimed.
 
-## Pending tasks at pause
+## Live deployment checkpoint · 2026-12-18
+
+Source checkpoint 216c881 matched origin/main. Selected OCI Always Free A1 as the candidate for the unchanged Compose stack. No authorized VM, SSH target, OCI profile or HTTPS hostname was available. GitHub reported zero repository environments, Actions variables and Actions secrets. No resources, billing obligations or production credentials were created. No public endpoints were tested.
+
+### Resume instructions
+
+1. Obtain an existing eligible no-cost VM, an authorized SSH alias or connected deployment identity, and a DNS hostname under operator control. Keep private keys and passwords out of Git and chat.
+2. Confirm free quota and ARM64 image support. Apply the [release gates](DEPLOYMENT.md#public-release-gates) before exposure. Configure runtime secrets, restricted database roles, resource limits, TLS, authentication throttling and private monitoring.
+3. Deploy the unchanged application and run [external acceptance checks](TESTING.md). Record verified frontend and API URLs only after success.
+
+## Other pending tasks
 
 - Public deployment is paused. Obtain an authorized host and HTTPS endpoint before proceeding. Complete the release gates in DEPLOYMENT.md, including restricted database permissions, secret management and resource limits.
 - Verify public URLs and repeat the browser workflow only after deployment is authorized.

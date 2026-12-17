@@ -22,7 +22,7 @@ flowchart TB
    Prometheus --> App
  end
 ```
-Only app, Grafana and Prometheus bind to host loopback. At localhost port 3000 sign in as admin with GRAFANA_PASSWORD and open PulseStream. Check port 9090 /targets for scrape errors. The dashboard is provisioned from ops. Local metrics history is disposable. Image tags are versioned but mutable. Pin audited digests before release.
+The console, app, Grafana and Prometheus bind to host loopback. At localhost port 3000 sign in as admin with GRAFANA_PASSWORD and open PulseStream. Check port 9090 /targets for scrape errors. The dashboard is provisioned from ops. Local metrics history is disposable. Image tags are versioned but mutable. Pin audited digests before release.
 
 ## Console and release architecture
 
@@ -51,9 +51,11 @@ flowchart LR
 | PostgreSQL | [Neon](https://neon.com/pricing) offers a limited free tier. | A managed database would require separate TLS, migrations, credentials and quota review. |
 | Redis | [Upstash](https://upstash.com/pricing/redis) offers a limited free tier. | Before substituting a managed endpoint, test TLS, Lua, expiry semantics and request quotas. |
 
-**Proposed demo host.** A single existing Linux VM with persistent volumes and a trusted HTTPS ingress can run this Compose topology. Budget roughly two CPUs and 8–12 GB RAM as a starting estimate for the JVMs, database, cache, monitoring and build overhead. Validate against measured load. [Oracle Cloud Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Fr.htm) lists an Ampere A1 allowance equivalent to 2 OCPUs and 12 GB. This is conditional on account eligibility, capacity, region and quota. Confirm Arm64 image availability and run the browser suite on the target architecture first. Ubuntu CI does not prove compatibility with that host.
+**Selected candidate for a no-cost demo — OCI Always Free Ampere A1.** A single existing Linux VM with persistent volumes and a trusted HTTPS ingress can run this Compose topology. Budget roughly two CPUs and 8–12 GB RAM as a starting estimate for the JVMs, database, cache, monitoring and build overhead. Validate against measured load. [Oracle Cloud Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Fr.htm) lists an Ampere A1 allowance equivalent to 2 OCPUs and 12 GB. This is conditional on account eligibility, capacity, region and quota. Confirm Arm64 image availability and run the browser suite on the target architecture first. Ubuntu CI does not prove compatibility with that host.
 
 **Release status.** No public deployment. No authorized target host, DNS name or TLS termination point was provided. No billing resources were provisioned. A CI runner is disposable. The shortest path is an already authorized VM with a DNS record and managed TLS, followed by the release checks below.
+
+Use an existing Always Free tenancy only. Confirm eligible home-region capacity, remaining compute, storage and network allowances, and absence of paid resources before provisioning. Stop if an upgrade or payment is required. The target must support secure administrative access and an HTTPS hostname. Do not copy the development environment file to the server.
 
 ### Public release gates
 

@@ -1,5 +1,9 @@
 # Verification
 
+## Public deployment acceptance · pending
+
+No external HTTPS test has run. From outside the hosting network, verify the certificate and console, confirm the same-origin health route and a protected API returning 401 without credentials, and check that metrics, dashboards and direct infrastructure ports are inaccessible. On an authorized disposable test account run the existing Chromium suite with PULSE_URL set to the HTTPS origin. Confirm account isolation separately. Record the tested commit, URLs, UTC timestamp and results before publishing links.
+
 GitHub Actions on GitHub-hosted Ubuntu runners (`ubuntu-latest`) is the official integration testing environment. The [Verify workflow](../.github/workflows/ci.yml) runs on pushes and pull requests with Temurin 21. The README badge reflects the complete workflow on `main`.
 
 ## Full-stack verification
