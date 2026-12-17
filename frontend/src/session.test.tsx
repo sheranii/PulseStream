@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { signIn, signOut, didExpire } from './session'
+import { requiresToken, signIn, signOut, didExpire } from './session'
 it('expires the session without persisting a bearer token', () => {
   vi.useFakeTimers()
   const token =
@@ -10,4 +10,12 @@ it('expires the session without persisting a bearer token', () => {
   expect(didExpire()).toBe(true)
   signOut()
   vi.useRealTimers()
+})
+
+it('authenticates filtered reads without attaching credentials to other origins', () => {
+  expect(requiresToken('/api/events?size=6')).toBe(true)
+  expect(requiresToken('/api/events/batch')).toBe(true)
+  expect(requiresToken('/api/analytics')).toBe(true)
+  expect(requiresToken('/api/auth/login')).toBe(false)
+  expect(requiresToken('https://example.org/api/events')).toBe(false)
 })

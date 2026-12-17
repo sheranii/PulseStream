@@ -38,8 +38,12 @@ export function signIn(token: string, email: string) {
   timer = window.setTimeout(() => signOut(true), remaining)
   publish()
 }
+export function requiresToken(url: string) {
+  return /^\/api\/(events|analytics)(?:[/?]|$)/.test(url)
+}
+
 api.interceptors.request.use((config) => {
-  if (session && /^\/api\/(events|analytics)(\/|$)/.test(config.url || '')) {
+  if (session && requiresToken(config.url || '')) {
     config.headers.Authorization = 'Bearer ' + session.token
   }
   return config
