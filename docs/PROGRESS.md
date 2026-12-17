@@ -28,78 +28,134 @@ All ten recorded builds had zero failures and errors. The last two excluded the 
 
 React Router provides navigation, Axios uses same-origin paths, and Tailwind shares CSS tokens with the theme control. Vite accepts a server-only PULSE_BACKEND override. The shell has no authenticated data yet.
 
-Production build passed. Vitest       Tests  1 passed (1)
+Production build passed. Vitest passed all 1 tests.
 
-Files: .gitignore, docs/FRONTEND.md, docs/phases/11.md, frontend/index.html, frontend/package-lock.json, frontend/package.json, frontend/src/Shell.tsx, frontend/src/api.ts, frontend/src/main.tsx, frontend/src/ui.css, frontend/src/ui.test.tsx, frontend/tsconfig.json, frontend/vite.config.ts
-Implementation: 2cc33c2
+Implementation [2cc33c2](https://github.com/sheranii/PulseStream/commit/2cc33c2)
+
+<details><summary>Changed files</summary>
+
+`.gitignore`, `docs/FRONTEND.md`, `docs/phases/11.md`, `frontend/index.html`, `frontend/package-lock.json`, `frontend/package.json`, `frontend/src/Shell.tsx`, `frontend/src/api.ts`, `frontend/src/main.tsx`, `frontend/src/ui.css`, `frontend/src/ui.test.tsx`, `frontend/tsconfig.json`, `frontend/vite.config.ts`
+
+</details>
 
 ## Phase 12 · [connect registration and protected routes to Spring Security](phases/12.md)
 
 Memory-only JWT sessions clear on reload, logout, expiry or an authenticated 401. The timer is a UX hint. Spring validates the signature. Tokens remain readable to injected scripts while active.
 
-Production build passed. Vitest       Tests  2 passed (2)
+Production build passed. Vitest passed all 2 tests.
 
-Files: docs/PROGRESS.md, docs/SECURITY.md, docs/phases/12.md, frontend/src/Auth.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/session.test.tsx, frontend/src/session.ts, frontend/src/ui.css
-Implementation: 1306779
+Implementation [1306779](https://github.com/sheranii/PulseStream/commit/1306779)
+
+<details><summary>Changed files</summary>
+
+`docs/PROGRESS.md`, `docs/SECURITY.md`, `docs/phases/12.md`, `frontend/src/Auth.tsx`, `frontend/src/Shell.tsx`, `frontend/src/main.tsx`, `frontend/src/session.test.tsx`, `frontend/src/session.ts`, `frontend/src/ui.css`
+
+</details>
 
 ## Phase 13 · [display account counts and recent stored events](phases/13.md)
 
 Recharts shows the eight largest categories. Axios cancels obsolete reads and refreshes counts and history independently. Timestamps record fetch time, not Kafka offsets.
 
-Production build passed. Vitest       Tests  3 passed (3)
+Production build passed. Vitest passed all 3 tests.
 
-Files: docs/PROGRESS.md, docs/phases/13.md, frontend/src/Dashboard.tsx, frontend/src/dashboard.test.tsx, frontend/src/main.tsx, frontend/src/ui.css
-Implementation: 46b5ae2
+Implementation [46b5ae2](https://github.com/sheranii/PulseStream/commit/46b5ae2)
+
+<details><summary>Changed files</summary>
+
+`docs/PROGRESS.md`, `docs/phases/13.md`, `frontend/src/Dashboard.tsx`, `frontend/src/dashboard.test.tsx`, `frontend/src/main.tsx`, `frontend/src/ui.css`
+
+</details>
 
 ## Phase 14 · [inspect paginated event history and JSON payloads](phases/14.md)
 
 Server-side exact type filtering and offset pages retain account boundaries. Clipboard writes require a secure context. The API supplies no page count.
 
-Production build passed. Vitest       Tests  4 passed (4)
+Production build passed. Vitest passed all 4 tests.
 
-Files: docs/API.md, docs/PROGRESS.md, docs/phases/14.md, frontend/src/Explorer.tsx, frontend/src/Shell.tsx, frontend/src/explorer.test.tsx, frontend/src/main.tsx, frontend/src/ui.css, frontend/vite.config.ts
-Implementation: 1c76274
+Implementation [1c76274](https://github.com/sheranii/PulseStream/commit/1c76274)
+
+<details><summary>Changed files</summary>
+
+`docs/API.md`, `docs/PROGRESS.md`, `docs/phases/14.md`, `frontend/src/Explorer.tsx`, `frontend/src/Shell.tsx`, `frontend/src/explorer.test.tsx`, `frontend/src/main.tsx`, `frontend/src/ui.css`, `frontend/vite.config.ts`
+
+</details>
 
 ## Phase 15 · [add a JSON event simulator with repeatable client IDs](phases/15.md)
 
 Single and batch drafts preserve their UUIDs. The exchange panel shows the submitted JSON and response without authorization headers. Manual refresh checks eventual persistence. Server validation remains authoritative.
 
-Production build passed. Vitest       Tests  5 passed (5)
+Production build passed. Vitest passed all 5 tests.
 
-Files: docs/KAFKA.md, docs/PROGRESS.md, docs/phases/15.md, frontend/src/Shell.tsx, frontend/src/Simulator.tsx, frontend/src/main.tsx, frontend/src/simulator.test.tsx, frontend/src/ui.css
-Implementation: 7824d49
+Implementation [7824d49](https://github.com/sheranii/PulseStream/commit/7824d49)
+
+<details><summary>Changed files</summary>
+
+`docs/KAFKA.md`, `docs/PROGRESS.md`, `docs/phases/15.md`, `frontend/src/Shell.tsx`, `frontend/src/Simulator.tsx`, `frontend/src/main.tsx`, `frontend/src/simulator.test.tsx`, `frontend/src/ui.css`
+
+</details>
 
 ## Phase 16 · [separate account totals from sampled activity and application health](phases/16.md)
 
 Recharts groups only observed UTC dates from the latest 100 rows. Actuator supplies aggregate health. No browser access to Prometheus, Grafana or per-service metrics is needed.
 
-Production build passed. Vitest       Tests  6 passed (6)
+Production build passed. Vitest passed all 6 tests.
 
-Files: docs/PROGRESS.md, docs/phases/16.md, frontend/src/Analytics.tsx, frontend/src/Shell.tsx, frontend/src/analytics.test.tsx, frontend/src/main.tsx
-Implementation: 2f4898d
+Implementation [2f4898d](https://github.com/sheranii/PulseStream/commit/2f4898d)
+
+<details><summary>Changed files</summary>
+
+`docs/PROGRESS.md`, `docs/phases/16.md`, `frontend/src/Analytics.tsx`, `frontend/src/Shell.tsx`, `frontend/src/analytics.test.tsx`, `frontend/src/main.tsx`
+
+</details>
 
 ## Phase 17 · [integrate API, architecture and replay guidance into the console](phases/17.md)
 
 The public guide explains endpoint status codes, account ownership and the Kafka write boundary. Plain text diagrams work without a rendering library. GitHub documentation requires repository access.
 
-Production build passed. Vitest       Tests  7 passed (7)
+Production build passed. Vitest passed all 7 tests.
 
-Files: docs/DATABASE.md, docs/FRONTEND_LLD.md, docs/HLD.md, docs/LLD.md, docs/PROGRESS.md, docs/phases/17.md, frontend/src/Guide.tsx, frontend/src/Shell.tsx, frontend/src/guide.test.tsx, frontend/src/main.tsx
-Implementation: 6766f03
+Implementation [6766f03](https://github.com/sheranii/PulseStream/commit/6766f03)
+
+<details><summary>Changed files</summary>
+
+`docs/DATABASE.md`, `docs/FRONTEND_LLD.md`, `docs/HLD.md`, `docs/LLD.md`, `docs/PROGRESS.md`, `docs/phases/17.md`, `frontend/src/Guide.tsx`, `frontend/src/Shell.tsx`, `frontend/src/guide.test.tsx`, `frontend/src/main.tsx`
+
+</details>
 
 ## Phase 18 · [split console routes and improve keyboard and small-screen navigation](phases/18.md)
 
 React lazy routes defer chart code until needed. Tailwind utilities and theme variables support keyboard focus, compact tables and text alternatives. Same-origin API requests avoid opening CORS. Browser verification follows in CI.
 
-Production build passed. Vitest       Tests  7 passed (7)
+Production build passed. Vitest passed all 7 tests.
 
-Files: docs/PROGRESS.md, docs/REQUIREMENTS.md, docs/UI_DESIGN.md, docs/phases/18.md, frontend/src/Analytics.tsx, frontend/src/Dashboard.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/ui.css
-Implementation: fe59ce7
+Implementation [fe59ce7](https://github.com/sheranii/PulseStream/commit/fe59ce7)
+
+<details><summary>Changed files</summary>
+
+`docs/PROGRESS.md`, `docs/REQUIREMENTS.md`, `docs/UI_DESIGN.md`, `docs/phases/18.md`, `frontend/src/Analytics.tsx`, `frontend/src/Dashboard.tsx`, `frontend/src/Shell.tsx`, `frontend/src/main.tsx`, `frontend/src/ui.css`
+
+</details>
 
 ## Phase 19 · [verify the packaged React console against the Compose pipeline](phases/19.md)
 
 Nginx serves the Vite build and restricts upstream routes. Playwright exercises the real API and captures screenshots. The commit defines the browser gate. Ubuntu execution evidence follows in the release report.
 
-Production build passed. Vitest       Tests  7 passed (7)
+Production build passed. Vitest passed all 7 tests.
 
-Files: .github/workflows/ci.yml, .gitignore, compose.yaml, docs/CI.md, docs/PROGRESS.md, docs/SECURITY.md, docs/TESTING.md, docs/phases/19.md, frontend/.dockerignore, frontend/Dockerfile, frontend/e2e/console.spec.ts, frontend/index.html, frontend/nginx.conf, frontend/playwright.config.ts, frontend/src/Analytics.tsx, frontend/src/Auth.tsx, frontend/src/Dashboard.tsx, frontend/src/Explorer.tsx, frontend/src/Guide.tsx, frontend/src/Shell.tsx, frontend/src/Simulator.tsx, frontend/src/analytics.test.tsx, frontend/src/api.ts, frontend/src/dashboard.test.tsx, frontend/src/explorer.test.tsx, frontend/src/guide.test.tsx, frontend/src/main.tsx, frontend/src/session.test.tsx, frontend/src/session.ts, frontend/src/simulator.test.tsx, frontend/src/ui.css, frontend/src/ui.test.tsx, frontend/tsconfig.json, frontend/vite.config.ts
+Implementation [6335c04](https://github.com/sheranii/PulseStream/commit/6335c04)
+
+<details><summary>Changed files</summary>
+
+`.github/workflows/ci.yml`, `.gitignore`, `compose.yaml`, `docs/CI.md`, `docs/PROGRESS.md`, `docs/SECURITY.md`, `docs/TESTING.md`, `docs/phases/19.md`, `frontend/.dockerignore`, `frontend/Dockerfile`, `frontend/e2e/console.spec.ts`, `frontend/index.html`, `frontend/nginx.conf`, `frontend/playwright.config.ts`, `frontend/src/Analytics.tsx`, `frontend/src/Auth.tsx`, `frontend/src/Dashboard.tsx`, `frontend/src/Explorer.tsx`, `frontend/src/Guide.tsx`, `frontend/src/Shell.tsx`, `frontend/src/Simulator.tsx`, `frontend/src/analytics.test.tsx`, `frontend/src/api.ts`, `frontend/src/dashboard.test.tsx`, `frontend/src/explorer.test.tsx`, `frontend/src/guide.test.tsx`, `frontend/src/main.tsx`, `frontend/src/session.test.tsx`, `frontend/src/session.ts`, `frontend/src/simulator.test.tsx`, `frontend/src/ui.css`, `frontend/src/ui.test.tsx`, `frontend/tsconfig.json`, `frontend/vite.config.ts`
+
+</details>
+
+### Browser verification follow-up
+
+[Run 50133512767](https://github.com/sheranii/PulseStream/actions/runs/50133512767) exposed the missing query-string authorization header. `ee5a081` changed session.ts and its regression tests. Both targeted tests passed. [Run 50134378696](https://github.com/sheranii/PulseStream/actions/runs/50134378696) timed out at the registration transition without identifying the HTTP responses. `e24d0f4` updated console.spec.ts to synchronize routes and assert the 201 and 200 responses explicitly.
+
+## Phase 20 · [Release readiness](phases/20.md)
+
+Compared VM and managed hosting options and documented the proposed HTTPS gateway, persistent storage and database role separation. Reviewed production bundle behavior at four viewport widths in Chrome. The responsive public-page checks passed. Public deployment and external HTTP verification remain blocked by the absence of an authorized host and TLS endpoint.
+
+Changed README.md and the deployment, frontend, interview, system design, audit, testing, phase 20 and progress documents.

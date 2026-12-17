@@ -2,7 +2,11 @@
 
 [![CI build status](https://github.com/sheranii/PulseStream/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sheranii/PulseStream/actions/workflows/ci.yml)
 
-PulseStream is a Java 21 and Spring Boot service for collecting events and querying account-level activity. Clients can retry a submission with the same event ID without inflating the stored count.
+PulseStream is a full-stack console for submitting JSON events, inspecting stored payloads and comparing account-level activity. Replay a request with the same ID to see how the database prevents duplicate counts.
+
+**React · TypeScript · Java 21 · Spring Boot · Apache Kafka · PostgreSQL · Redis**
+
+[Console architecture](docs/FRONTEND_LLD.md) · [API guide](docs/API.md) · [Verification](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md)
 
 ## How an event moves through the system
 
@@ -14,7 +18,7 @@ The [architecture](docs/HLD.md), [schema](docs/DATABASE.md) and [delivery guaran
 
 ## Continuous integration
 
-GitHub Actions on Ubuntu is the official integration testing environment. The [Verify workflow](.github/workflows/ci.yml) runs the Maven suite against PostgreSQL, Kafka and Redis through Testcontainers, then builds the Compose stack and exercises the packaged API over HTTP.
+GitHub Actions on Ubuntu is the official integration testing environment. The [Verify workflow](.github/workflows/ci.yml) checks the frontend with Vitest and TypeScript, runs Maven tests against PostgreSQL, Kafka and Redis through Testcontainers, then exercises the packaged stack over HTTP and in Chromium.
 
 [Verification results](docs/TESTING.md) distinguish integration tests from deployment checks. The badge tracks the entire workflow on `main`.
 
@@ -27,9 +31,13 @@ With Docker Compose v2 and PowerShell, run these commands from the repository ro
 ./scripts/demo.ps1
 ```
 
-The startup script generates an ignored `.env` if needed. The demo creates an account and submits three records with two unique IDs. It checks for one `page.view`, one `button.click` and a matching history row. Stop with `docker compose down`. Named volumes retain the data.
+Open the [console](http://localhost:8081) to register a separate account and explore the simulator. The startup script generates an ignored `.env` if needed. The demo creates an account and submits three records with two unique IDs. It checks for one `page.view`, one `button.click` and a matching history row. Stop with `docker compose down`. Named volumes retain the data.
 
 Open [Swagger UI](http://localhost:8080/swagger-ui.html), [health](http://localhost:8080/actuator/health), [Prometheus](http://localhost:9090) or [Grafana](http://localhost:3000). See [deployment](docs/DEPLOYMENT.md) for Bash instructions and [security](docs/SECURITY.md) before exposing any service.
+
+## Frontend development
+
+Use Node 24. Run `npm ci`, `npm test` and `npm run build` inside [frontend](frontend/). For interactive development use `npm run dev` with a running backend. See [frontend setup](docs/FRONTEND.md) for proxy configuration and [UI design](docs/UI_DESIGN.md) for responsive behavior.
 
 ## Engineering notes
 

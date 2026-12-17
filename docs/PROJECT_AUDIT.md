@@ -44,3 +44,13 @@ Worker uses group pulse-store-v1, three listener threads, record acknowledgment,
 ## Follow-up verification
 
 [GitHub Actions results](TESTING.md) record Maven and Compose outcomes independently. Remaining production risks include single-node availability, manual dead-letter replay, lack of load and failover measurements, and the operational controls described above.
+
+## Full-stack extension · 2026-12-18
+
+The console uses the existing account, event and analytics contracts. No Java source, migration, topic, consumer group or cache policy changed. The new Nginx gateway forwards only the API prefix and aggregate health route. Its rate limit is per peer. Loopback access to backend ports bypasses it and must stay private.
+
+[Run 50133512767](https://github.com/sheranii/PulseStream/actions/runs/50133512767) passed the Maven, frontend build and HTTP smoke stages. Playwright caught missing bearer credentials on event reads with query parameters. Commit `ee5a081` corrected the path check and added regression cases for filtered reads and unrelated origins. The targeted session suite passed both tests.
+
+A separate Chrome check against the compiled console visited the overview, guide, login, registration and protected dashboard at 320, 390, 768 and 1366 CSS pixels. All 20 visits fit the viewport horizontally. The protected dashboard redirected to sign-in at every width. This check does not establish screen-reader compatibility or cover every workspace layout.
+
+No public service has been deployed. See [release gates](DEPLOYMENT.md) for network boundaries, credential rotation, database permissions and capacity requirements.
