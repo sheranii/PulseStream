@@ -31,7 +31,7 @@ export function Shell(){
   const {pathname}=useLocation()
   if(!session)return <Navigate replace to="/login" state={{from:pathname}}/>
   return <div className="frame">
-    <aside><Brand/><nav aria-label="Workspace">
+    <a className="skip" href="#content">Skip to content</a><aside><Brand/><nav aria-label="Workspace">
       <NavLink to="/dashboard"><LayoutDashboard/>Dashboard</NavLink>
       <NavLink to="/events"><ListTree/>Events</NavLink>
       <NavLink to="/simulator"><Terminal/>Simulator</NavLink>
@@ -41,6 +41,6 @@ export function Shell(){
     <div className="account"><small>{session.email}</small>
       <div className="row"><Theme/><button onClick={()=>signOut()}><LogOut/>Sign out</button></div>
     </div></aside>
-    <main key={session.email}><Outlet/></main>
+    <main id="content" tabIndex={-1} key={session.email}><Outlet/></main>
   </div>
 }

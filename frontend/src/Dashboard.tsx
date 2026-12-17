@@ -12,7 +12,7 @@ export function useRead<T>(url:string) {
     set({url})
     api.get<T>(url,{signal:c.signal}).then(r=>{
       if(!c.signal.aborted)set({url,data:r.data,time:new Date()})
-    }).catch(e=>{if(!c.signal.aborted)set({url,error:message(e)})})
+    }).catch(e=>{if(!c.signal.aborted)set({url,error:url==='/actuator/health'?'Health check unavailable.':message(e)})})
     return ()=>c.abort()
   },[url,tick])
   return {...(result.url===url?result:{url}),reload:()=>refresh(n=>n+1)}
@@ -36,6 +36,7 @@ export function Distribution({counts}:{counts:Record<string,number>}){
   const data=distribution(counts).slice(0,8)
   if(!data.length)return <Empty/>
   return <div style={{height:Math.max(156,data.length*38+32)}}>
+    <p className="sr-only">{data.map(d=>d.kind+' '+d.count).join(', ')}</p>
     <ResponsiveContainer width="100%" height="100%">
       <BarChart layout="vertical" data={data} margin={{left:0,right:18,top:8,bottom:0}}>
         <CartesianGrid horizontal={false} stroke="var(--line)" strokeDasharray="3 3"/>
