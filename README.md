@@ -12,7 +12,7 @@ PulseStream is a full-stack console for submitting JSON events, inspecting store
 
 [Overview](docs/screenshots/overview.png) · [Event explorer](docs/screenshots/explorer.png) · [Simulator](docs/screenshots/simulator.png) · [Dark analytics](docs/screenshots/analytics-dark.png) · [Mobile](docs/screenshots/analytics-mobile.png)
 
-Screenshots come from [Chromium on Ubuntu](https://github.com/sheranii/PulseStream/actions/runs/50136206312) using a disposable account and events submitted through the console. Public hosting is pending an authorized target.
+Screenshots come from [Chromium on Ubuntu](https://github.com/sheranii/PulseStream/actions/runs/50136206312) using a disposable account and events submitted through the console. **Public deployment is pending.** No live URL has been verified. See the [hosting decision and release gates](docs/DEPLOYMENT.md#public-release-gates).
 
 ## How an event moves through the system
 
