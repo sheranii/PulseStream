@@ -2,6 +2,21 @@
 
 GitHub Actions on GitHub-hosted Ubuntu runners (`ubuntu-latest`) is the official integration testing environment. The [Verify workflow](../.github/workflows/ci.yml) runs on pushes and pull requests with Temurin 21. The README badge reflects the complete workflow on `main`.
 
+## Full-stack verification
+
+[Run 50135197813](https://github.com/sheranii/PulseStream/actions/runs/50135197813) passed the complete browser journey after the query authorization fix and explicit registration checks. [Run 50136206312](https://github.com/sheranii/PulseStream/actions/runs/50136206312) at `33c232c` also checks phone navigation and refreshes history inside the simulator.
+
+| Stage | Verified result |
+|---|---|
+| npm audit | No known vulnerabilities reported for the lockfile at run time |
+| Vitest | 8 passed |
+| TypeScript and Vite | Production build passed |
+| Maven | 15 passed including two Testcontainers tests, zero skips |
+| Docker Compose | Gateway and packaged backend started, HTTP demo passed |
+| Chromium | One end-to-end scenario passed, six screenshots archived |
+
+The scenario includes one deliberate incorrect password and an accelerated browser clock. It verifies client expiry behavior. Signed token validation is covered separately in Java. See [CI design](CI.md).
+
 ## Backend baseline before the console
 
 | Commit and run | Maven suite | Compose and HTTP smoke test | Workflow |

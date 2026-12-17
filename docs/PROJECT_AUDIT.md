@@ -54,3 +54,7 @@ The console uses the existing account, event and analytics contracts. No Java so
 A separate Chrome check against the compiled console visited the overview, guide, login, registration and protected dashboard at 320, 390, 768 and 1366 CSS pixels. All 20 visits fit the viewport horizontally. The protected dashboard redirected to sign-in at every width. This check does not establish screen-reader compatibility or cover every workspace layout.
 
 No public service has been deployed. See [release gates](DEPLOYMENT.md) for network boundaries, credential rotation, database permissions and capacity requirements.
+
+### Verified release candidate
+
+[Run 50136206312](https://github.com/sheranii/PulseStream/actions/runs/50136206312) passed the automated checks in [TESTING.md](TESTING.md). The gateway denied the Prometheus path, authenticated browser reads succeeded, and the repeated UUID produced one stored fact. The console labels sampled time buckets separately from account totals. A single Chromium workflow does not cover all browsers, every failure mode or production throughput. No external deployment, HTTPS or disaster recovery test was performed.
