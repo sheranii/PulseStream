@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom'
-import { Moon, Sun, LayoutDashboard, LogOut, ChartColumn, Terminal, ListTree } from 'lucide-react'
+import { Moon, Sun, LayoutDashboard, LogOut, BookOpen, ChartColumn, Terminal, ListTree } from 'lucide-react'
 
 export function Brand() {
   return <Link className="brand" to="/">
@@ -22,6 +22,7 @@ import { useSession,signOut } from './session'
 export function Public(){
   const session=useSession()
   return <><header><Brand/><nav>
+    <NavLink to="/docs">Docs</NavLink>
     <NavLink to={session?'/dashboard':'/login'}>{session?'Console':'Sign in'}</NavLink>
   </nav><Theme/></header><main><Outlet/></main></>
 }
@@ -35,6 +36,7 @@ export function Shell(){
       <NavLink to="/events"><ListTree/>Events</NavLink>
       <NavLink to="/simulator"><Terminal/>Simulator</NavLink>
       <NavLink to="/analytics"><ChartColumn/>Analytics</NavLink>
+      <NavLink to="/docs"><BookOpen/>Docs</NavLink>
     </nav>
     <div className="account"><small>{session.email}</small>
       <div className="row"><Theme/><button onClick={()=>signOut()}><LogOut/>Sign out</button></div>
