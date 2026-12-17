@@ -2,7 +2,7 @@
 
 GitHub Actions on GitHub-hosted Ubuntu runners (`ubuntu-latest`) is the official integration testing environment. The [Verify workflow](../.github/workflows/ci.yml) runs on pushes and pull requests with Temurin 21. The README badge reflects the complete workflow on `main`.
 
-## Recorded CI results
+## Backend baseline before the console
 
 | Commit and run | Maven suite | Compose and HTTP smoke test | Workflow |
 |---|---|---|---|
@@ -11,7 +11,7 @@ GitHub Actions on GitHub-hosted Ubuntu runners (`ubuntu-latest`) is the official
 
 The initial failure log identified the broker exit without a root-cause trace. Commit `7891de2` mounts the broker volume at `/var/lib/kafka/data`, the directory prepared for the non-root user in the [Apache Kafka 3.9.1 image](https://github.com/apache/kafka/blob/3.9.1/docker/jvm/Dockerfile#L66-L85). The workflow also reports container status and broker logs on failure.
 
-## What each stage verifies
+## Backend verification stages
 
 1. **Maven** compiles the application, runs JUnit and Mockito tests, and packages the executable JAR. The default suite covers authentication, request validation, event serialization, recovery routing, cache fallback, quota boundaries, pagination, health, OpenAPI and metrics.
 2. **Testcontainers** runs within Maven when `integration=true`. [PipelineTest](../src/test/java/io/pulse/PipelineTest.java) uses MockMvc with PostgreSQL, Redis and Kafka. One test checks registration, login, duplicate delivery, filtered history, counts, account isolation, Redis key lifetimes and quota rejection. The other sends malformed JSON and checks its key, value and partition on the dead-letter topic.

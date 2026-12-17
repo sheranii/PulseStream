@@ -18,3 +18,18 @@ Start with the acknowledgment boundary, then describe the crash window and how t
 | How would you diagnose latency? | Check Actuator probes and Micrometer request timings, inspect Prometheus rates in Grafana, then correlate ECS logs. Add broker lag alerts before production. |
 | Why Docker Compose? | Dockerfile separates compilation and runtime. compose.yaml defines local service discovery and health dependencies. Kubernetes adds scheduling and failover at higher complexity. |
 | Why layered tests? | JUnit runs assertions, Mockito substitutes dependencies, and Testcontainers exercises real infrastructure. CI in .github/workflows/ci.yml trades startup cost for fidelity. |
+
+## Frontend and delivery
+
+| Interview question | Answer |
+|---|---|
+| Why use React with TypeScript? | The shared response model keeps field names consistent across tables and analytics. UI state still models loading, errors and empty data separately. |
+| What does Vite do in production? | It builds route chunks. Nginx serves those assets and handles browser navigation fallback for React Router. |
+| Why Tailwind, Lucide and a small CSS layer? | Utilities align layouts, icons communicate actions, and shared color tokens keep both themes consistent without a full component framework. |
+| Why use Axios interceptors? | One place supplies bearer authentication and clears expired sessions. The server remains responsible for authorization. |
+| Why keep the JWT in memory? | It limits persistence after closing or reloading the page. XSS remains a risk while signed in. |
+| Why can the dashboard disagree with history? | Kafka processing is asynchronous and Redis caches counts separately. Response time is not an offset or freshness guarantee. |
+| How do you avoid misleading Recharts output? | Label sample bounds, aggregate in UTC, omit invented days and use the account summary for total counts. |
+| How do you test replay? | The Playwright workflow sends the same UUID twice and follows it with a batch. It checks persisted history and totals after processing. |
+| Why use both Vitest and Playwright? | Testing Library and Vitest give fast DOM and pure function feedback. Chromium tests validate the complete user journey through Nginx, Spring and the data services. |
+| What separates CI from deployment? | Ubuntu runs use disposable infrastructure. A public release also requires persistent infrastructure, TLS, least privilege and an authorized release target. |
