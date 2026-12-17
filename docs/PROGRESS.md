@@ -56,3 +56,11 @@ Indexed queries bound result size. Cache counts for ten seconds. Redis Lua preve
 Changed compose.yaml, docs/API.md, docs/PROGRESS.md, docs/phases/7.md, pom.xml, src/main/java/io/pulse/Publisher.java, src/main/java/io/pulse/Quota.java, src/main/java/io/pulse/Reports.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java, src/test/java/io/pulse/ReportsTest.java, src/test/java/io/pulse/WorkerTest.java
 
 Maven package passed. [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation 8994d7b
+
+## 8 feat: expose correlated logs and provision metrics dashboard
+Structured console logs use request IDs. Prometheus scrapes Actuator locally. Dashboard rendering needs Docker.
+
+Changed compose.yaml, docs/PROGRESS.md, docs/SECURITY.md, docs/phases/8.md, ops/dashboards/pulse.json, ops/prometheus.yml, ops/provisioning/dashboards/provider.yml, ops/provisioning/datasources/source.yml, pom.xml, src/main/java/io/pulse/Correlation.java, src/main/java/io/pulse/Security.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java
+
+Maven package passed. [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
