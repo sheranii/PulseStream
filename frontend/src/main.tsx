@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import '@fontsource-variable/inter/index.css'
 import './ui.css'
 import { Explorer } from './Explorer'
+import { Simulator } from './Simulator'
 import { Dashboard } from './Dashboard'
 import { Auth,Landing } from './Auth'
 import { Shell,Public } from './Shell'
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
     </Route>
     <Route element={<Shell/>}>
       <Route path="events" element={<Explorer/>}/>
+      <Route path="simulator" element={<Simulator/>}/>
       <Route path="dashboard" element={<Dashboard/>}/>
   </Route></Routes></BrowserRouter>
 )

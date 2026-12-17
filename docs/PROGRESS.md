@@ -58,3 +58,12 @@ Server-side exact type filtering and offset pages retain account boundaries. Cli
 Production build passed. Vitest       Tests  4 passed (4)
 
 Files: docs/API.md, docs/PROGRESS.md, docs/phases/14.md, frontend/src/Explorer.tsx, frontend/src/Shell.tsx, frontend/src/explorer.test.tsx, frontend/src/main.tsx, frontend/src/ui.css, frontend/vite.config.ts
+Implementation: 1c76274
+
+## Phase 15 · [add a JSON event simulator with repeatable client IDs](phases/15.md)
+
+Single and batch drafts preserve their UUIDs. The exchange panel shows the submitted JSON and response without authorization headers. Manual refresh checks eventual persistence. Server validation remains authoritative.
+
+Production build passed. Vitest       Tests  5 passed (5)
+
+Files: docs/KAFKA.md, docs/PROGRESS.md, docs/phases/15.md, frontend/src/Shell.tsx, frontend/src/Simulator.tsx, frontend/src/main.tsx, frontend/src/simulator.test.tsx, frontend/src/ui.css
