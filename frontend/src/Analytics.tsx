@@ -29,6 +29,7 @@ export function Analytics(){
     <div className="panel stack">
       <h2>Recent activity</h2>
       <p>Occurrences per observed UTC day among the latest {sample.data?.length??'up to 100'} records. Days may be incomplete.</p>
+      {!!sample.data?.length&&<p className="sr-only">{activity(sample.data).map(d=>d.day+' '+d.count).join(', ')}</p>}
       {sample.data?sample.data.length?<ResponsiveContainer width="100%" height={178}>
         <BarChart data={activity(sample.data)}>
           <XAxis dataKey="day" tick={{fill:'var(--muted)',fontSize:11}}/>

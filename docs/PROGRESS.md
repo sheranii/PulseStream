@@ -85,3 +85,12 @@ The public guide explains endpoint status codes, account ownership and the Kafka
 Production build passed. Vitest       Tests  7 passed (7)
 
 Files: docs/DATABASE.md, docs/FRONTEND_LLD.md, docs/HLD.md, docs/LLD.md, docs/PROGRESS.md, docs/phases/17.md, frontend/src/Guide.tsx, frontend/src/Shell.tsx, frontend/src/guide.test.tsx, frontend/src/main.tsx
+Implementation: 6766f03
+
+## Phase 18 · [split console routes and improve keyboard and small-screen navigation](phases/18.md)
+
+React lazy routes defer chart code until needed. Tailwind utilities and theme variables support keyboard focus, compact tables and text alternatives. Same-origin API requests avoid opening CORS. Browser verification follows in CI.
+
+Production build passed. Vitest       Tests  7 passed (7)
+
+Files: docs/PROGRESS.md, docs/REQUIREMENTS.md, docs/UI_DESIGN.md, docs/phases/18.md, frontend/src/Analytics.tsx, frontend/src/Dashboard.tsx, frontend/src/Shell.tsx, frontend/src/main.tsx, frontend/src/ui.css

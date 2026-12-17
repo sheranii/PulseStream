@@ -92,3 +92,21 @@ textarea{resize:vertical;font-family:ui-monospace,Consolas,monospace;background:
 summary{cursor:pointer;color:var(--blue)}
 button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--blue)}
 @media(max-width:1050px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.skip{position:fixed;top:-80px;left:14px;padding:10px;background:var(--panel);z-index:5}
+.skip:focus{top:8px}
+header nav,aside nav{min-width:0}
+aside nav{padding:5px}
+.guide{max-width:900px;margin:auto}
+p,small,.guide code{overflow-wrap:anywhere}
+@media(max-width:520px){
+  header .brand{font-size:15px;gap:3px}
+  header nav{gap:2px}
+  header nav a{padding:6px 4px;white-space:nowrap}
+  .stats a{margin-left:0}
+  .auth{padding:18px}
+  .nodes div{font-size:11px}
+  .account button{padding:7px}
+  .brand{font-size:16px}
+}
+@media(max-width:365px){header .brand svg{display:none}}
