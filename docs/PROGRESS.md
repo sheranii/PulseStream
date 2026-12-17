@@ -48,3 +48,11 @@ Fixed backoff bounds retries. Conflict-safe inserts provide idempotent storage. 
 Changed docs/KAFKA.md, docs/PROGRESS.md, docs/phases/6.md, src/main/java/io/pulse/Recovery.java, src/test/java/io/pulse/RecoveryTest.java
 
 Maven package passed. [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation 46f3b22
+
+## 7 feat: add filtered history cached counts and atomic quotas
+Indexed queries bound result size. Cache counts for ten seconds. Redis Lua prevents races between quota checks and expiry. Benchmarking remains open.
+
+Changed compose.yaml, docs/API.md, docs/PROGRESS.md, docs/phases/7.md, pom.xml, src/main/java/io/pulse/Publisher.java, src/main/java/io/pulse/Quota.java, src/main/java/io/pulse/Reports.java, src/main/resources/application.properties, src/test/java/io/pulse/HealthTest.java, src/test/java/io/pulse/ReportsTest.java, src/test/java/io/pulse/WorkerTest.java
+
+Maven package passed. [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
