@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom'
-import { Moon, Sun, LayoutDashboard, LogOut, Terminal, ListTree } from 'lucide-react'
+import { Moon, Sun, LayoutDashboard, LogOut, ChartColumn, Terminal, ListTree } from 'lucide-react'
 
 export function Brand() {
   return <Link className="brand" to="/">
@@ -34,6 +34,7 @@ export function Shell(){
       <NavLink to="/dashboard"><LayoutDashboard/>Dashboard</NavLink>
       <NavLink to="/events"><ListTree/>Events</NavLink>
       <NavLink to="/simulator"><Terminal/>Simulator</NavLink>
+      <NavLink to="/analytics"><ChartColumn/>Analytics</NavLink>
     </nav>
     <div className="account"><small>{session.email}</small>
       <div className="row"><Theme/><button onClick={()=>signOut()}><LogOut/>Sign out</button></div>
