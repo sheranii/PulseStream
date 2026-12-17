@@ -17,7 +17,11 @@ for ($i=0;$i -lt 60;$i++) {
     $counts = Invoke-RestMethod "$Base/api/analytics" -Headers $headers
     if ($counts.'page.view' -eq 1 -and $counts.'button.click' -eq 1) {
         $counts
-        Invoke-RestMethod "$Base/api/events?kind=page.view" -Headers $headers
+        $rows = Invoke-RestMethod "$Base/api/events?kind=page.view" -Headers $headers
+        if (@($rows).Count -ne 1 -or $rows[0].id -ne $view.id) {
+            throw "Filtered history did not return the expected event."
+        }
+        $rows
         return
     }
 }

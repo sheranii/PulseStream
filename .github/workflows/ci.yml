@@ -19,4 +19,6 @@ jobs:
           export JWT_SECRET=$(openssl rand -base64 32)
           export GRAFANA_PASSWORD=$(openssl rand -hex 24)
           docker compose config --quiet
-          docker compose build app
+          docker compose up -d --build
+          curl -fsS --retry 40 --retry-delay 3 --retry-all-errors http://localhost:8080/actuator/health
+          pwsh -NoProfile -File ./scripts/demo.ps1
