@@ -557,3 +557,22 @@ small,
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  aside nav {
+    justify-content: space-between;
+    gap: 1px;
+    padding: 4px 0;
+  }
+  aside nav a {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 2px;
+    font-size: clamp(10px, 2.9vw, 12px);
+    line-height: 16px;
+  }
+  aside nav a:focus-visible {
+    outline-offset: -2px;
+  }
+}

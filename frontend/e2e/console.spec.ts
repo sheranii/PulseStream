@@ -69,6 +69,10 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
     page.getByText('POST /api/events/batch', { exact: true }),
   ).toBeVisible()
   await send('/api/events/batch')
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Refresh' }).click()
+    await expect(page.locator('tbody tr')).toHaveCount(3, { timeout: 1500 })
+  }).toPass({ timeout: 30000 })
   await capture('simulator')
   await page.getByRole('link', { name: 'Events', exact: true }).click()
   await heading('Event explorer')
@@ -102,6 +106,7 @@ test('authenticated event lifecycle and replay', async ({ page }) => {
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390)
+  await expect(page.getByRole('link', { name: 'Docs' })).toBeInViewport({ ratio: 1 })
   await capture('analytics-mobile')
   await page.clock.install()
   // The session began before the clock was installed. Reauthenticate to start its timer.
