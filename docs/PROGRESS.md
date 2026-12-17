@@ -24,3 +24,11 @@ PBKDF2 protects passwords at rest. Signed tokens avoid session state. Login thro
 Changed compose.yaml, docs/PROGRESS.md, docs/SECURITY.md, docs/phases/3.md, pom.xml, src/main/java/io/pulse/Auth.java, src/main/java/io/pulse/Errors.java, src/main/java/io/pulse/Security.java, src/test/java/io/pulse/AuthTest.java, src/test/java/io/pulse/HealthTest.java
 
 Maven package passed. [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation e08df69
+
+## 4 feat: publish validated single and batch events
+The API validates before sending and waits for broker acknowledgments. A failed batch can partially publish. Consumer wiring follows.
+
+Changed docs/API.md, docs/PROGRESS.md, docs/phases/4.md, pom.xml, src/main/java/io/pulse/Events.java, src/main/java/io/pulse/Publisher.java, src/main/resources/application.properties, src/test/java/io/pulse/EventsTest.java
+
+Maven package passed. [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
