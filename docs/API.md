@@ -12,3 +12,6 @@ Register with a fresh email and long password, then log in with the same JSON. U
 {"events":[{"id":"0c5b1623-b127-42ef-8fc0-ed28c53e3af4","kind":"page.view","payload":{"path":"/docs"}}]}
 ```
 For an executable example see scripts/demo.ps1.
+
+## Console queries
+The explorer sends exact, case-sensitive kind values with a zero-based page and size 20. The API returns no total or cursor. A full last page can lead to an empty next page. Substring search, ID lookup, selectable ordering and account-wide time buckets would require new server queries. The console adds no API or schema changes.
