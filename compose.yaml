@@ -65,8 +65,3 @@ services:
 volumes:
   broker:
   data:
-
-
-
-
-

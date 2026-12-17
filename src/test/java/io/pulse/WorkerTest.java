@@ -14,4 +14,3 @@ class WorkerTest {
         verify(store).save(fact);
     }
 }
-

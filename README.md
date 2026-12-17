@@ -1,16 +1,20 @@
 # PulseStream
-Java 21 event analytics service. Run `docker compose up --build` and check http://localhost:8080/actuator/health/liveness.
+Submit authenticated events, replay client IDs safely and query account-level activity. Java 21 · Spring Boot · Kafka · PostgreSQL · Redis.
 
-## Roadmap
-1. Boot and health probes
-2. Schema and design
-3. Identity and authorization
-4. Event intake
-5. Kafka processing
-6. Failure handling
-7. Queries and quotas
-8. Operations
-9. CI and integration tests
-10. Demo and handover
+## Run locally
+From this directory with Docker Desktop running in Linux container mode, open PowerShell and run
+```powershell
+./scripts/start.ps1
+./scripts/demo.ps1
+```
+Startup creates an ignored .env if missing. The demo creates a temporary-use account and sends three records with two unique IDs. Expect one page.view and one button.click. The account and events persist. Stop with `docker compose down`.
 
-See [verification log](docs/PROGRESS.md).
+Open [Swagger UI](http://localhost:8080/swagger-ui.html), [health](http://localhost:8080/actuator/health), [Prometheus](http://localhost:9090) or [Grafana](http://localhost:3000). See [deployment](docs/DEPLOYMENT.md) for Bash and troubleshooting. Keep this single-node demo private.
+
+## Build
+Use JDK 21 and Maven 3.9. Run `mvn clean verify` locally and `mvn "-Dintegration=true" clean verify` with Docker. See [test coverage](docs/TESTING.md) and [actual phase results](docs/PROGRESS.md). Docker execution and remote CI remain unverified here.
+
+## Walkthrough
+1. [Requirements](docs/REQUIREMENTS.md), [architecture](docs/HLD.md), [classes](docs/LLD.md) and [schema](docs/DATABASE.md)
+2. [Security](docs/SECURITY.md), [HTTP examples](docs/API.md) and [delivery guarantees](docs/KAFKA.md)
+3. [Scaling discussion](docs/SYSTEM_DESIGN.md), [decisions](docs/decisions/), [phase notes](docs/phases/) and [interview questions](docs/INTERVIEW_PREP.md)

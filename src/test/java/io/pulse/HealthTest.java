@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties={"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration",
     "JWT_SECRET=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
     "spring.kafka.listener.auto-startup=false","spring.kafka.admin.auto-create=false"})
+@org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability
 @AutoConfigureMockMvc
 class HealthTest {
     @org.springframework.test.context.bean.override.mockito.MockitoBean Accounts accounts;
@@ -19,9 +20,9 @@ class HealthTest {
     @Test void live(@Autowired MockMvc mvc) throws Exception {
         mvc.perform(get("/actuator/health/liveness").header("X-Correlation-ID","abc")).andExpect(header().string("X-Correlation-ID","abc")).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("UP"));
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.components.securitySchemes.jwt.scheme").value("bearer"));
+        mvc.perform(get("/actuator/prometheus")).andExpect(status().isOk());
         mvc.perform(get("/api/events")).andExpect(status().isUnauthorized());
     }
 }
-
-
-
