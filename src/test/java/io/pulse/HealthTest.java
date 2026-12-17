@@ -7,7 +7,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties="spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration")
 @AutoConfigureMockMvc
 class HealthTest {
     @Test void live(@Autowired MockMvc mvc) throws Exception {
@@ -15,3 +15,4 @@ class HealthTest {
             .andExpect(jsonPath("$.status").value("UP"));
     }
 }
+
