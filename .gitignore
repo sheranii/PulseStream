@@ -12,3 +12,10 @@ apache-maven*/
 *.jar
 *.pem
 *.key
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.tgz

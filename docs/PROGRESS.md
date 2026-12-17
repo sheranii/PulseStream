@@ -23,3 +23,11 @@ All ten recorded builds had zero failures and errors. The last two excluded the 
 - `3650ff2` expanded cache, quota and integration tests. The [audit](PROJECT_AUDIT.md) at `a5bc111` recorded 13 passed and two skipped without the integration flag.
 - [Ubuntu run 50124301650](https://github.com/sheranii/PulseStream/actions/runs/50124301650) executed all 15 tests successfully. Kafka exited during the separate Compose step, so the workflow failed.
 - `7891de2` moved broker storage to the image's writable data directory and added startup diagnostics. See [CI evidence](TESTING.md) for subsequent results.
+
+## Phase 11 · [establish the typed React console and theme system](phases/11.md)
+
+React Router provides navigation, Axios uses same-origin paths, and Tailwind shares CSS tokens with the theme control. Vite accepts a server-only PULSE_BACKEND override. The shell has no authenticated data yet.
+
+Production build passed. Vitest       Tests  1 passed (1)
+
+Files: .gitignore, docs/FRONTEND.md, docs/phases/11.md, frontend/index.html, frontend/package-lock.json, frontend/package.json, frontend/src/Shell.tsx, frontend/src/api.ts, frontend/src/main.tsx, frontend/src/ui.css, frontend/src/ui.test.tsx, frontend/tsconfig.json, frontend/vite.config.ts

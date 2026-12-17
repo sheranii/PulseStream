@@ -1,0 +1,40 @@
+@import "tailwindcss";
+:root{
+ --bg:#fafbfc;--panel:#fff;--ink:#1c2129;--muted:#566171;--line:#dbe0e7;
+ --shade:#eff2f6;--blue:#315da9;--accent:#406fbd;--tint:#eaf1fc;--error:#a43535;
+ color-scheme:light;font:14px/1.55 'Inter Variable',sans-serif;color:var(--ink);background:var(--bg)
+}
+:root[data-theme=dark]{
+ --bg:#121417;--panel:#191c20;--ink:#edf0f3;--muted:#a4adbb;--line:#333940;
+ --shade:#22272d;--blue:#98bbf3;--accent:#86ade9;--tint:#223149;--error:#ffa6a6;color-scheme:dark
+}
+*{box-sizing:border-box}
+button,.btn,input,textarea,select{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:8px 12px;color:var(--ink);min-width:0}
+button,.btn,.brand,nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;cursor:pointer;line-height:20px}
+button,.btn{font-size:13px}
+button:hover,.btn:hover,nav a:hover{background:var(--shade)}
+.primary{color:white;background:#345fa7;border-color:#345fa7}
+.primary:hover{background:#29518f}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg.lucide{width:16px;height:16px;flex:none}
+.brand{font-size:18px;letter-spacing:-.65px;font-weight:680}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 5vw}
+header nav{margin-left:auto;display:flex;gap:8px}
+nav a{padding:8px 10px;font-size:13px;color:var(--muted);border-radius:5px}
+.active{background:var(--tint);color:var(--blue)}
+main{max-width:1260px;margin:auto;padding:36px 5vw;min-width:0}
+h1,h2,h3{font-weight:620;line-height:1.25;letter-spacing:-.035em}
+h1{font-size:26px}h2{font-size:18px}h3{font-size:15px}
+p,small{color:var(--muted)}
+code,pre,textarea,time,.mono{font:13px/1.65 ui-monospace,Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.error{color:var(--error)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stack{display:grid;gap:18px;min-width:0;align-content:start;grid-template-columns:minmax(0,1fr)}
+label{display:grid;gap:6px;font-weight:530;font-size:13px}
+input,textarea{font-weight:400;width:100%}
+.link{color:var(--blue);font-weight:550}
+.link:hover{text-decoration:underline}
+@media(max-width:650px){header{padding:0 16px;gap:6px}main{padding:24px 16px}.panel{padding:14px}}
