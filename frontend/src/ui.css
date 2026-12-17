@@ -86,3 +86,9 @@ tr:hover td{background:var(--bg)}
 .plain{background:transparent;border-color:transparent;padding:5px}
 .plain[aria-expanded=true] svg{transform:rotate(180deg)}
 .payload{padding:16px;background:var(--shade);border-radius:5px;margin-top:8px;max-width:min(760px,75vw);overflow:auto;max-height:330px}
+
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+textarea{resize:vertical;font-family:ui-monospace,Consolas,monospace;background:var(--bg)}
+summary{cursor:pointer;color:var(--blue)}
+button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--blue)}
+@media(max-width:1050px){.split{grid-template-columns:minmax(0,1fr)}}
