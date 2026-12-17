@@ -2,7 +2,8 @@ services:
   app:
     build: .
     ports: ["127.0.0.1:8080:8080"]
-environment:
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
       DB_URL: jdbc:postgresql://db:5432/pulse
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
     depends_on:
@@ -20,3 +21,5 @@ environment:
       retries: 20
 volumes:
   data:
+
+

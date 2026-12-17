@@ -16,3 +16,11 @@ Flyway versions the schema. Composite keys isolate client identifiers by account
 Changed compose.yaml, docs/DATABASE.md, docs/HLD.md, docs/LLD.md, docs/PROGRESS.md, docs/REQUIREMENTS.md, docs/phases/2.md, pom.xml, src/main/resources/application.properties, src/main/resources/db/migration/V1__schema.sql, src/test/java/io/pulse/HealthTest.java
 
 Maven package passed. [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
+Implementation 9ebec2f
+
+## 3 feat: secure account APIs with short lived bearer tokens
+PBKDF2 protects passwords at rest. Signed tokens avoid session state. Login throttling and key rotation remain operational work.
+
+Changed compose.yaml, docs/PROGRESS.md, docs/SECURITY.md, docs/phases/3.md, pom.xml, src/main/java/io/pulse/Auth.java, src/main/java/io/pulse/Errors.java, src/main/java/io/pulse/Security.java, src/test/java/io/pulse/AuthTest.java, src/test/java/io/pulse/HealthTest.java
+
+Maven package passed. [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 Docker verification pending.
