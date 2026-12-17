@@ -6,6 +6,7 @@ import { Explorer } from './Explorer'
 import { Simulator } from './Simulator'
 import { Analytics } from './Analytics'
 import { Dashboard } from './Dashboard'
+import { Guide } from './Guide'
 import { Auth,Landing } from './Auth'
 import { Shell,Public } from './Shell'
 
@@ -14,6 +15,7 @@ document.documentElement.dataset.theme = localStorage.getItem('theme') ||
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter><Routes>
     <Route element={<Public/>}>
+      <Route path="docs" element={<Guide/>}/>
       <Route index element={<Landing/>}/>
       <Route path="login" element={<Auth key="login"/>}/>
       <Route path="register" element={<Auth key="register" register/>}/>

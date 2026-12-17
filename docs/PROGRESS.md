@@ -76,3 +76,12 @@ Recharts groups only observed UTC dates from the latest 100 rows. Actuator suppl
 Production build passed. Vitest       Tests  6 passed (6)
 
 Files: docs/PROGRESS.md, docs/phases/16.md, frontend/src/Analytics.tsx, frontend/src/Shell.tsx, frontend/src/analytics.test.tsx, frontend/src/main.tsx
+Implementation: 2f4898d
+
+## Phase 17 · [integrate API, architecture and replay guidance into the console](phases/17.md)
+
+The public guide explains endpoint status codes, account ownership and the Kafka write boundary. Plain text diagrams work without a rendering library. GitHub documentation requires repository access.
+
+Production build passed. Vitest       Tests  7 passed (7)
+
+Files: docs/DATABASE.md, docs/FRONTEND_LLD.md, docs/HLD.md, docs/LLD.md, docs/PROGRESS.md, docs/phases/17.md, frontend/src/Guide.tsx, frontend/src/Shell.tsx, frontend/src/guide.test.tsx, frontend/src/main.tsx
