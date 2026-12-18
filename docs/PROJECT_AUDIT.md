@@ -58,3 +58,7 @@ No public service has been deployed. See [release gates](DEPLOYMENT.md) for netw
 ### Verified release candidate
 
 [Run 50136206312](https://github.com/sheranii/PulseStream/actions/runs/50136206312) passed the automated checks in [TESTING.md](TESTING.md). The gateway denied the Prometheus path, authenticated browser reads succeeded, and the repeated UUID produced one stored fact. The console labels sampled time buckets separately from account totals. A single Chromium workflow does not cover all browsers, every failure mode or production throughput. No external deployment, HTTPS or disaster recovery test was performed.
+
+## Development history
+
+See [AI-assisted development attribution and commit mapping](AUTHORSHIP.md) for the original revisions referenced by historical verification records.

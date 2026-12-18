@@ -50,3 +50,7 @@ Use Node 24. Run `npm ci`, `npm test` and `npm run build` inside [frontend](fron
 - [Requirements](docs/REQUIREMENTS.md) · [API examples](docs/API.md) · [Class diagram](docs/LLD.md)
 - [Design trade-offs](docs/SYSTEM_DESIGN.md) · [Architecture decisions](docs/decisions/) · [Technical audit](docs/PROJECT_AUDIT.md)
 - [Implementation history](docs/PROGRESS.md) · [Design questions](docs/INTERVIEW_PREP.md)
+
+## Development history
+
+See [AI-assisted development attribution and commit mapping](docs/AUTHORSHIP.md) for the original revisions referenced by historical verification records.

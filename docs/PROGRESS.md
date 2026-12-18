@@ -199,3 +199,7 @@ Decision at c46e61c: blocked before provisioning. No provider accounts, billing,
 Java 21 with -XX:MaxRAM=512m reported a default maximum heap of 134217728 bytes (128 MiB). This measures JVM sizing only. Application peak memory, native overhead and startup under a hard 512 MB limit remain unverified.
 
 Resume only after confirming provider eligibility and an approved no-cost topology that supports the topic layout and required consumer availability. Request authorized provider connections and confirm quotas before provisioning. Validate JVM startup and peak memory under the target limits. Then enforce same-origin HTTPS routing, authentication throttling, private monitoring, runtime-only secrets, least-privilege database access and authenticated TLS to all managed services. Complete the external checks in TESTING.md before publishing URLs.
+
+## Development history
+
+See [AI-assisted development attribution and commit mapping](AUTHORSHIP.md) for the original revisions referenced by historical verification records.

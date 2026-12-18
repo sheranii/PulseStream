@@ -56,3 +56,7 @@ The first command excludes the two container tests. For the full suite, confirm 
 
 ## Browser verification
 See the [pipeline](CI.md). From frontend run `npm ci`, `npm test` and `npm run build`. With Compose running, install Chromium via `npx playwright install chromium` and run `npm run e2e`. The browser test creates a disposable account and checks the redirect, invalid login, successful login, JSON validation, single and batch submission, duplicate-safe history, exact filtering, counts, aggregate health, theme, mobile overflow and session expiry. PULSE_URL optionally points to an authorized test deployment. Do not run against production data.
+
+## Development history
+
+See [AI-assisted development attribution and commit mapping](AUTHORSHIP.md) for the original revisions referenced by historical verification records.
